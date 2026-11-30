@@ -5,6 +5,8 @@ import { ArrowUpRight, ArrowRight } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { buildings, getBuilding } from "@/lib/buildings";
 import { getStories } from "@/lib/content";
+import { locationPhotos } from "@/lib/location-photos";
+import { LocationPhotoGallery } from "@/components/location-photo-gallery";
 
 export const revalidate = 300;
 
@@ -37,6 +39,7 @@ export default async function BuildingPage({ params }: BuildingPageProps) {
 
   const { data: stories } = await getStories();
   const buildingStories = stories.filter((item) => item.mapBuilding === building.slug);
+  const photos = locationPhotos[building.slug];
   const index = buildings.findIndex((item) => item.slug === building.slug);
   const nextBuilding = buildings[(index + 1) % buildings.length];
 
@@ -63,6 +66,14 @@ export default async function BuildingPage({ params }: BuildingPageProps) {
           </p>
         </Reveal>
       </section>
+
+      {photos && (
+        <section id="photos" aria-label={`${building.name} photos`} className="scroll-mt-36 bg-[#f2eee4] px-5 py-10 md:px-10 md:py-16">
+          <div className="mx-auto max-w-[82rem]">
+            <LocationPhotoGallery photos={photos} label={`${building.name} photo gallery`} lead />
+          </div>
+        </section>
+      )}
 
       <section className="px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto grid max-w-[82rem] gap-14 lg:grid-cols-[.7fr_1.3fr] lg:gap-24">

@@ -178,6 +178,11 @@ async function HistoryTimeline() {
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-black/35 transition-transform group-hover:translate-x-1 group-hover:text-[#3d5a3e]" />
                     </Link>
+                    {story.slug === "fitzgerald-family" && (
+                      <a href="https://scholarworks.umt.edu/garnet_oralhistory/1/" className="mb-5 inline-block text-sm leading-6 font-semibold text-[#1e2f1f] underline underline-offset-4">
+                        Frank Fitzgerald’s 1999 oral-history interview — University of Montana ↗
+                      </a>
+                    )}
                   </li>
                 ))}
             </ul>
@@ -226,10 +231,12 @@ export default function HistoryPage() {
             </div>
             <div className="lg:pt-2">
               <p className="display-type text-4xl leading-[1.12] md:text-6xl">
-                Garnet took its name from the red stone found nearby.
-                Gold mining brought people to the town.
+                Gold brought people to this mining camp.
               </p>
               <div className="prose-copy mt-10 max-w-3xl text-base leading-8 text-black/72">
+                <p>
+                  The camp was known as Mitchell before its post office opened under the name Garnet on August 31, 1896. Another Mitchell already existed near Helena. Nearby garnets may have inspired the new name, but its origin is uncertain.
+                </p>
                 <p>
                   Miners had worked the nearby gulches for decades. New mining claims
                   and better ways to process ore brought more people to the mountains.

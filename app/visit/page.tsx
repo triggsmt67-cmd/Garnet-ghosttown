@@ -202,7 +202,7 @@ export default function VisitPage() {
             <div className="divide-y divide-black/15 border-t border-black/15">
               {checklist.map((item, index) => (
                 <Reveal key={item.title} className="py-6" delay={index * 40}>
-                  <div className="flex items-start gap-4">
+                  <div id={item.title === "An offline map and printed pass" ? "winter-trail-map" : undefined} className="flex scroll-mt-36 items-start gap-4">
                     <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3d5a3e]" aria-hidden="true" />
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -216,6 +216,16 @@ export default function VisitPage() {
                       <p className="mt-2 text-sm leading-relaxed text-black/65">
                         {item.detail}
                       </p>
+                      {item.title === "An offline map and printed pass" && (
+                        <div className="mt-3 flex flex-col items-start gap-3 text-sm leading-relaxed">
+                          <a href="/downloads/garnet-winter-trail-map.pdf" download className="font-semibold text-[#1e2f1f] underline underline-offset-4">
+                            Download the Garnet winter trail map (PDF, 8.8 MB)
+                          </a>
+                          <a href="https://www.blm.gov/visit/garnet-winter-trails" target="_blank" rel="noreferrer" className="text-[#1e2f1f] underline underline-offset-4">
+                            Official BLM winter trails information ↗
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </Reveal>

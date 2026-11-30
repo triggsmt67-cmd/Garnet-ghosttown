@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { RouteHero } from "@/components/route-hero";
+import { LocationPhotoGallery } from "@/components/location-photo-gallery";
+import { locationPhotos } from "@/lib/location-photos";
 import { EventStatusBadge, SampleEventBadge, formatEventPrice } from "@/components/event-meta";
 import {
   formatEventDate,
@@ -138,6 +140,19 @@ async function EventsCalendar() {
             </p>
           )}
 
+          {process.env.NODE_ENV === "development" && (
+            <aside id="garnet-days-mockup" aria-labelledby="garnet-days-mockup-title" className="mt-10 scroll-mt-36 border border-[#a36b43]/40 bg-[#f4f0e7] p-6 md:p-8">
+              <p className="text-xs font-bold tracking-[0.12em] text-[#96503a] uppercase">Preview only · Not a confirmed event</p>
+              <div className="mt-5 grid gap-4 md:grid-cols-[10rem_1fr] md:gap-12">
+                <p className="display-type text-3xl text-[#3d5a3e]">June 2027</p>
+                <div>
+                  <h3 id="garnet-days-mockup-title" className="display-type text-3xl md:text-4xl">Garnet Days</h3>
+                  <p className="mt-4 max-w-2xl leading-7 text-black/72">A placeholder for the 2027 announcement. The exact date, time, program, and admission details will be added after they are confirmed.</p>
+                </div>
+              </div>
+            </aside>
+          )}
+
           {recent.length > 0 && (
             <div className="mt-20">
               <h3 className="text-[0.68rem] font-bold tracking-[0.18em] text-black/60 uppercase">
@@ -264,7 +279,7 @@ export default function EventsPage() {
           <ActivityRow title="Investigating Garnet: A Historic Mining Town" note="Project Archaeology · Grades 3–5">
             <p>“Investigating Garnet” turns students into archaeologists and historians as they explore Montana’s preserved mining town. Developed in partnership with BLM and GPA, the curriculum blends classroom learning with on-site investigation.</p>
             <p>Best suited for grades 3–5, the lessons can be adapted for other ages. The guide includes classroom lesson plans and field activities at Garnet, so a follow-up tour will need to be scheduled.</p>
-            <p>The only cost is the curriculum guide, available for $29.95 online through Project Archaeology or at Garnet’s Visitor Center Store during seasonal hours.</p>
+            <p>Project Archaeology lists the curriculum guide at $29.95. Check the publisher’s page for current pricing and availability.</p>
             <a href="https://projectarchaeology.org/investigating-garnet-a-historic-mining-town/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border-b border-[#3d5a3e] pb-1.5 text-sm font-semibold text-[#1e2f1f] hover:text-[#3d5a3e]">View the curriculum at Project Archaeology <ArrowUpRight className="h-4 w-4 shrink-0" /></a>
             <p className="text-sm">For more information, call the BLM office at <a href="tel:4063293914" className="underline underline-offset-4">406-329-3914</a>.</p>
           </ActivityRow>
@@ -277,11 +292,13 @@ export default function EventsPage() {
             <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-[#3d5a3e] uppercase">Beyond the town</p>
             <h2 className="display-type section-heading leading-[0.98] tracking-[-0.035em]">Nature hikes &amp; trails</h2>
           </Reveal>
-          <ActivityRow title="Warren Park Trail" note="Allow 2–3 hours round trip · Somewhat difficult">
+          <ActivityRow id="warren-park-trail" title="Warren Park Trail" note="Allow 2–3 hours round trip · Somewhat difficult">
             <p>Starting at the main parking lot, this trail passes through open areas, thick trees, and a small mountain spring near the remains of an old miner’s cabin before ending at Warren Park.</p>
             <p>Edward Brook Warren, an early miner who lived approximately a mile and a half from Garnet, built the trail to attract visitors to his home. His park included long picnic tables, a bench around a tree trunk, swings made from narrow poles, and a glider.</p>
             <p>More than a hundred years ago, Garnet families hiked here to picnic and enjoy the view overlooking the Blackfoot River Valley. Visitors can still make the hike and enjoy the view today.</p>
+            <p>Explore Mary Jane Adams Morin’s recollections of Garnet, including picnics at Warren Park, in her <a href="https://scholarworks.umt.edu/garnet_oralhistory/2/" className="font-semibold underline underline-offset-4">1999 oral-history interview at the University of Montana</a>.</p>
             <p className="border-l-4 border-[#a36b43] pl-5 text-sm font-semibold text-[#1e2f1f]">This trail is somewhat difficult to hike and is not wheelchair accessible.</p>
+            <LocationPhotoGallery photos={locationPhotos["warren-park"]} label="Warren Park Trail photos" />
           </ActivityRow>
           <ActivityRow title="Sierra Mine Loop Trail" note="Allow about one hour · Loop from the parking lot">
             <p>Explore two old mining claims dating to 1872 and 1884: the Sierra Claim and the Forest Lode Claim. From the main parking lot, cross the road and follow the signs to the trail.</p>

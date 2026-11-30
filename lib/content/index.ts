@@ -183,11 +183,13 @@ export async function getRoadReport(): Promise<RoadReport> {
 // ---------------------------------------------------------------------------
 
 export async function getStories(): Promise<Sourced<GarnetStory[]>> {
-  // Review snapshot is used only without a hosted CMS. A configured hosted
-  // WordPress remains authoritative, including its normal outage behavior.
+  // An explicit development option previews local snapshot edits without CMS writes.
+  // Production ignores this option; configured hosted WordPress stays authoritative.
+  const previewSnapshot = process.env.NODE_ENV === "development" &&
+    process.env.GARNET_STORY_SOURCE === "snapshot";
   const localCmsInProduction = process.env.NODE_ENV === "production" &&
     new URL(process.env.WORDPRESS_GRAPHQL_URL || "http://unconfigured.invalid").hostname.endsWith(".local");
-  if (!isWordPressConfigured || localCmsInProduction) {
+  if (previewSnapshot || !isWordPressConfigured || localCmsInProduction) {
     const response = storySnapshot.data as WpStoriesResponse;
     const data = (response.garnetStories?.nodes ?? []).map(mapStory)
       .filter((story): story is GarnetStory => story !== null)

@@ -3,7 +3,19 @@
 Visitor-focused Next.js concept for Garnet Ghost Town, built with the App Router,
 TypeScript, and Tailwind CSS.
 
-## Start here — November 13, 2026
+## Start here — November 30, 2026
+
+Trevor approved the reviewed local updates for a GitHub audit. See the [Gloria update handoff](docs/handoffs/2026-11-30-gloria-update.md) and [site review with follow-up repairs](docs/reviews/2026-11-30-site-review.md).
+
+- Added the winter trail download, university oral-history catalog links, approved history corrections, corrected map labels, and seven approved member photos on their relevant pages. Story URLs are unchanged; the snapshot contains the approved Newman, Fitzgerald and Chinese-history copy.
+- Local WordPress story edits match the snapshot. The test event is Draft. The June 2027 Garnet Days mockup is development-only and is not a confirmed event or a hosted-site listing.
+- Restored five missing local WordPress image files and the three grant PDFs. The latest local crawl checked 39 HTML pages, 130 internal URLs, 76 image URLs and 176 fragment links with no broken links, missing anchors or heading issues. Lint, TypeScript, ten automated tests and an isolated production build passed. Phone-width previews were checked; offline PDF reopening on a real phone remains unverified.
+- Trevor deferred the two Montana MVD links and the Smithsonian link. Their automated HTTP 403 responses do not establish that the destinations are broken.
+- Two pre-existing boardwalk image deletions remain local and unstaged; their committed copies are retained. No hosted WordPress edits or outreach were performed. A push to `main` can trigger the existing automatic Vercel review builds.
+
+Still waiting: confirmed Garnet Day details and announcement, the Sierra Mine guide and sharing permission, approved/tested public geocache information, and unresolved historical photo identification. Unlabeled photos and photo-storage work remain on hold. Run `npm run dev -- --port 3000` for the local preview.
+
+## Earlier release checkpoint — November 13, 2026
 
 The application release through `a5b6c58d` is live on the [Garnet review site](https://garnet-ghosttown-gdro.vercel.app/). Both Vercel projects connected to `main` reported successful deployments. [Application deployment](https://vercel.com/trevor-riggs-projects/garnet-ghosttown-gdro/EmbACEHQPkTiT6Ltdtmxw9etPtB9)
 

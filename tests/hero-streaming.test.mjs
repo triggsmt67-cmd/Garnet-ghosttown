@@ -14,6 +14,7 @@ function load(file, dependencies) {
   }).outputText;
   vm.runInNewContext(code, {
     module: loaded, exports: loaded.exports, URL,
+    process: { env: { NODE_ENV: "production" } },
     require(name) {
       if (name === 'react') return React;
       if (name === 'react/jsx-runtime') return jsxRuntime;
@@ -95,6 +96,8 @@ for (const [path, title] of [
       '@/components/seasonal-field-guide': { SeasonalFieldGuide: () => null },
       '@/components/event-banner': { EventBanner: () => null },
       '@/components/event-meta': {},
+      '@/components/location-photo-gallery': { LocationPhotoGallery: () => null },
+      '@/lib/location-photos': { locationPhotos: { 'warren-park': [] } },
       '@/components/weather-card': { WeatherCard: () => null },
       '@/components/fire-restrictions-card': { FireRestrictionsCard },
       '@/components/live-fire-status': live,

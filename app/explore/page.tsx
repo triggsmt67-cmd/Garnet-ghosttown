@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/explore" },
   title: "Things to Do",
   description:
-    "Discover preserved buildings, self-guided mining trails, scavenger hunts, geocaching, and mountain activities at Garnet Ghost Town.",
+    "Discover preserved buildings, self-guided mining trails, scavenger hunts, and mountain activities at Garnet Ghost Town.",
 };
 
 type Activity = { title: string; tag: string; copy: string; detail?: string; href?: string; action?: string };
@@ -27,7 +27,7 @@ const nearby: Activity[] = [
   {title:"Hunting",tag:"Garnet Range",copy:"Find current hunting information for the surrounding public lands.",detail:"The range supports elk, deer, moose, bears, mountain lions, and grouse. Check licenses, seasons, district rules, and land ownership with Montana Fish, Wildlife & Parks. Garnet itself is a no-shooting area.",href:"https://fwp.mt.gov/hunt",action:"Hunting information"},
   {title:"Mountain Biking",tag:"Designated routes",copy:"Ride backcountry roads and trails through the Garnet Range.",detail:"Request the Garnet Mountain Bike Trail Map from the BLM. Confirm which routes are open and suitable for your trip before riding."},
   {title:"OHV Riding",tag:"Designated motorized routes",copy:"Explore approved backcountry routes by off-highway vehicle.",detail:"Request the Garnet OHV Trails Guide from the BLM. Check seasonal closures and vehicle requirements, and stay on designated routes."},
-  {title:"Snowmobiling & Cross-Country Skiing",tag:"Winter recreation",copy:"Explore the range on snowy trails, then consider a cabin stay.",detail:"Ask the BLM for the winter recreation map and current trail conditions. Grooming and difficulty vary; some trails are ungroomed. Plan for changing weather and remote travel.",href:"/cabin-rentals",action:"Winter cabin rentals"},
+  {title:"Snowmobiling & Cross-Country Skiing",tag:"Winter recreation",copy:"Explore the range on snowy trails, then consider a cabin stay.",detail:"Download the winter trail map before your trip and check with the BLM for current trail conditions. Grooming and difficulty vary; some trails are ungroomed. Plan for changing weather and remote travel.",href:"/visit#winter-trail-map",action:"Winter trail map and planning information"},
 ];
 function ReadMore({item}: {item: Activity}) {
   if (!item.detail) return null;
@@ -39,11 +39,6 @@ const activities = [
     title: "Townsite Scavenger Hunt",
     tag: "All Ages · Free at Visitor Center",
     copy: "Pick up a free card at the Visitor Center. Search for building details, square nails, stove lids, and cellar doors. Families can look closely together and learn why old objects should stay where they are.",
-  },
-  {
-    title: "High-Country Geocaching",
-    tag: "Backcountry GPS · Public Lands",
-    copy: "Several geocaches are hidden on surrounding BLM public lands. Download coordinates before leaving cell service, then follow them through the forest around First Chance Gulch.",
   },
   {
     title: "Garnet Back Country Byway",
@@ -169,7 +164,7 @@ export default function ExplorePage() {
                 Beyond the boardwalks.
               </h2>
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-black/65">
-                Visiting with children, looking for geocaches, or bringing a camera? There is
+                Visiting with children or bringing a camera? There is
                 more to explore beyond the main street.
               </p>
             </div>
