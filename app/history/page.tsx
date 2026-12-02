@@ -264,6 +264,39 @@ export default function HistoryPage() {
       <Suspense fallback={<p role="status" className="bg-[#f5ead3] px-5 py-12 text-center text-[#24352b]">Loading Garnet’s history and stories…</p>}>
         <HistoryTimeline />
       </Suspense>
+
+      <section aria-labelledby="preserving-garnet" className="bg-[#e9e1d2] px-5 py-14 md:px-10 md:py-20">
+        <div className="mx-auto grid max-w-[82rem] gap-8 lg:grid-cols-[.78fr_1.22fr] lg:gap-20">
+          <div>
+            <p className="mb-3 text-sm font-semibold tracking-wide text-[#3d5a3e]">Caring for Garnet</p>
+            <h2 id="preserving-garnet" className="display-type leading-[1.02] section-heading">
+              How Garnet was saved
+            </h2>
+          </div>
+          <div className="prose-copy max-w-3xl text-base leading-8 text-black/72">
+            <p>
+              In the summer of 1970, University of Montana anthropology student John Crouch
+              led a volunteer crew with support from the Bureau of Land Management (BLM).
+              They cleared debris, recorded which buildings were still standing, and shored up
+              structures that needed help.
+            </p>
+            <p>
+              In 1972, the BLM received the 20-acre mining claim that included most of
+              Garnet’s historic buildings. In 1976, the agency began staffing the town with
+              rangers, maintenance workers, and caretakers.
+            </p>
+            <p>
+              The BLM and the Garnet Preservation Association now work together to keep the
+              buildings standing without making them look new. Crews have strengthened
+              foundations, and the partners worked with local Boy Scouts to add ramps to four
+              buildings so more visitors could go inside.
+            </p>
+            <p className="text-sm leading-7">
+              Sources: <a href="https://www.garnetghosttown.org/contact.php" className="underline underline-offset-4">Garnet Preservation Association FAQ</a> and <a href="https://www.blm.gov/blog/2025-07-25/recreation-all-accessibility-montana-dakotas-public-lands" className="underline underline-offset-4">BLM’s account of preservation and access</a>.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
