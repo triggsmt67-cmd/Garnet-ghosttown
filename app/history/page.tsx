@@ -272,6 +272,17 @@ export default function HistoryPage() {
             <h2 id="preserving-garnet" className="display-type leading-[1.02] section-heading">
               How Garnet was saved
             </h2>
+            <figure className="mt-7">
+              <Image
+                src="/images/garnet-main-street-august-1970-carl-lind.webp"
+                alt="Black-and-white view over Garnet’s weathered wooden buildings and dirt street, with a forested hillside behind them"
+                width={1600}
+                height={1153}
+                sizes="(max-width: 1023px) 90vw, 42vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-2 text-sm leading-6 text-black/65">Garnet’s Main Street in August 1970. Photo by Carl Lind.</figcaption>
+            </figure>
           </div>
           <div className="prose-copy max-w-3xl text-base leading-8 text-black/72">
             <p>

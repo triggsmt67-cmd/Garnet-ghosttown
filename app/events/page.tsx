@@ -110,6 +110,10 @@ function EventRow({ event, index, past = false }: { event: GarnetEvent; index: n
   );
 }
 
+function garnetDayHasNotEnded(now = new Date()) {
+  return now.getTime() < Date.parse("2027-06-13T00:00:00-06:00");
+}
+
 async function EventsCalendar() {
   const { data: events } = await getEvents();
   const { upcoming, recent } = splitEvents(events);
@@ -119,6 +123,14 @@ async function EventsCalendar() {
       : event,
   );
   const showSample = calendarEvents.some(event => event.isSample);
+
+  const showGarnetDaySaveTheDate =
+    garnetDayHasNotEnded() &&
+    !calendarEvents.some(event =>
+      !event.isSample &&
+      /^garnet (?:appreciation )?days?\b/i.test(event.title.trim()) &&
+      formatEventDate(event.startDate) === "June 12, 2027",
+    );
 
   return (<>
           {showSample && (
@@ -133,24 +145,35 @@ async function EventsCalendar() {
                 <EventRow key={event.id} event={event} index={i} />
               ))}
             </div>
-          ) : (
+          ) : !showGarnetDaySaveTheDate ? (
             <p className="mt-14 border-y border-[#0e1c27]/12 py-10 text-lg text-black/70">
               No upcoming events are currently scheduled. New events are posted here as
               soon as they are confirmed.
             </p>
-          )}
+          ) : null}
 
-          {process.env.NODE_ENV === "development" && (
-            <aside id="garnet-days-mockup" aria-labelledby="garnet-days-mockup-title" className="mt-10 scroll-mt-36 border border-[#a36b43]/40 bg-[#f4f0e7] p-6 md:p-8">
-              <p className="text-xs font-bold tracking-[0.12em] text-[#96503a] uppercase">Preview only · Not a confirmed event</p>
-              <div className="mt-5 grid gap-4 md:grid-cols-[10rem_1fr] md:gap-12">
-                <p className="display-type text-3xl text-[#3d5a3e]">June 2027</p>
+          {showGarnetDaySaveTheDate && (
+            <article id="garnet-day-2027" aria-labelledby="garnet-day-2027-title" className="mt-10 scroll-mt-36 border border-[#a36b43]/40 bg-[#f4f0e7] p-6 md:p-8">
+              <div className="grid items-start gap-6 md:grid-cols-[1.25fr_.75fr] md:gap-10">
                 <div>
-                  <h3 id="garnet-days-mockup-title" className="display-type text-3xl md:text-4xl">Garnet Days</h3>
-                  <p className="mt-4 max-w-2xl leading-7 text-black/72">A placeholder for the 2027 announcement. The exact date, time, program, and admission details will be added after they are confirmed.</p>
+                  <p className="text-xs font-bold tracking-[0.12em] text-[#96503a] uppercase">Save the date</p>
+                  <h3 id="garnet-day-2027-title" className="display-type mt-3 text-3xl md:text-4xl">Garnet Day 2027</h3>
+                  <time dateTime="2027-06-12" className="mt-4 block text-lg font-semibold text-[#3d5a3e]">Saturday, June 12, 2027</time>
+                  <p className="mt-4 max-w-2xl leading-7 text-black/72">Join the Garnet Preservation Association and the Bureau of Land Management for Garnet’s annual celebration of mining heritage. Check back closer to the event for hours and activities.</p>
                 </div>
+                <figure className="max-w-[22rem]">
+                  <Image
+                    src="/images/garnet-day-gold-panning.webp"
+                    alt="Children and adults holding gold pans beside a water trough outside a log building"
+                    width={1200}
+                    height={1600}
+                    sizes="(max-width: 767px) 85vw, 352px"
+                    className="h-auto w-full"
+                  />
+                  <figcaption className="mt-2 text-sm leading-6 text-black/65">Gold panning at Garnet. Photo supplied by Gloria Wahlin.</figcaption>
+                </figure>
               </div>
-            </aside>
+            </article>
           )}
 
           {recent.length > 0 && (
@@ -323,8 +346,8 @@ export default function EventsPage() {
             <p className="mt-6 max-w-2xl leading-8 text-black/72">These programs bring visitors, volunteers, and the town’s stories together. Check the <a href="#calendar" className="underline underline-offset-4">event calendar</a> for confirmed dates and details.</p>
           </Reveal>
           <ActivityRow title="Garnet Appreciation Day" note="Each year · Early to mid-June">
-            <p>Members and visitors are invited to a day of historical presentations, music, food, and children’s games and activities. Listen to stories of old Garnet, pan for gold, learn about traditional arts such as spinning and quilt making, dance to live music, or spend time exploring town.</p>
-            <p>The event itself is free, but the park entrance fee applies. GPA members receive free admission; leave a copy of your membership card on your car’s dashboard. Food is available at an additional cost.</p>
+            <p>Past Garnet Days have included historical presentations, music, food, and games for children. Visitors have panned for gold, watched demonstrations of spinning and quilt making, and listened to stories of old Garnet. Check the event calendar for this year’s program.</p>
+            <p>Check the event calendar before your visit for this year’s admission and food details.</p>
             <a href="/preserve#membership" className="inline-block border-b border-[#3d5a3e] pb-1.5 text-sm font-semibold text-[#1e2f1f] hover:text-[#3d5a3e]">Membership information →</a>
           </ActivityRow>
           <ActivityRow title="Step Back in Time" note="Fall living-history program">

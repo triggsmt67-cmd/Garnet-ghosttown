@@ -12,8 +12,14 @@ function load(file, dependencies) {
   const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
+  // Keep the save-the-date fixture independent of when these tests are run.
+  class FixtureDate extends Date {
+    constructor(...args) {
+      super(...(args.length ? args : ["2026-12-03T16:30:00Z"]));
+    }
+  }
   vm.runInNewContext(code, {
-    module: loaded, exports: loaded.exports, URL,
+    module: loaded, exports: loaded.exports, URL, Date: FixtureDate,
     process: { env: { NODE_ENV: "production" } },
     require(name) {
       if (name === 'react') return React;
@@ -127,7 +133,12 @@ for (const [path, title] of [
       release();
       await complete;
       assert.ok(html.includes('Stage 2 restrictions'), 'Stream the real fire status after it resolves');
-      if (path === 'app/events/page.tsx') assert.ok(html.includes('No upcoming events'));
+      if (path === 'app/events/page.tsx') {
+        assert.match(html, /dateTime="2027-06-12"|datetime="2027-06-12"/i);
+        assert.ok(html.includes("Saturday, June 12, 2027"));
+        assert.ok(html.includes("Photo supplied by Gloria Wahlin"));
+        assert.ok(!html.includes("No upcoming events"));
+      }
       if (path === 'app/page.tsx') assert.ok(html.includes('Live road advisory'));
     } finally {
       clearTimeout(deadline);
