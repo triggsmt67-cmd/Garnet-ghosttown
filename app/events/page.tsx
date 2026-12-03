@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
+import { garnetDay2027, garnetDayHasNotEnded } from "@/lib/content/garnet-day";
 import { Reveal } from "@/components/reveal";
 import { RouteHero } from "@/components/route-hero";
 import { LocationPhotoGallery } from "@/components/location-photo-gallery";
@@ -110,10 +111,6 @@ function EventRow({ event, index, past = false }: { event: GarnetEvent; index: n
   );
 }
 
-function garnetDayHasNotEnded(now = new Date()) {
-  return now.getTime() < Date.parse("2027-06-13T00:00:00-06:00");
-}
-
 async function EventsCalendar() {
   const { data: events } = await getEvents();
   const { upcoming, recent } = splitEvents(events);
@@ -153,24 +150,24 @@ async function EventsCalendar() {
           ) : null}
 
           {showGarnetDaySaveTheDate && (
-            <article id="garnet-day-2027" aria-labelledby="garnet-day-2027-title" className="mt-10 scroll-mt-36 border border-[#a36b43]/40 bg-[#f4f0e7] p-6 md:p-8">
-              <div className="grid items-start gap-6 md:grid-cols-[1.25fr_.75fr] md:gap-10">
+            <article id={garnetDay2027.id} aria-labelledby={`${garnetDay2027.id}-title`} className="mt-10 scroll-mt-36 border border-[#a36b43]/40 bg-[#f4f0e7] p-4 sm:p-6 md:p-8">
+              <div className="grid items-start gap-4 sm:grid-cols-[minmax(0,1fr)_12rem] sm:gap-8">
                 <div>
                   <p className="text-xs font-bold tracking-[0.12em] text-[#96503a] uppercase">Save the date</p>
-                  <h3 id="garnet-day-2027-title" className="display-type mt-3 text-3xl md:text-4xl">Garnet Day 2027</h3>
-                  <time dateTime="2027-06-12" className="mt-4 block text-lg font-semibold text-[#3d5a3e]">Saturday, June 12, 2027</time>
-                  <p className="mt-4 max-w-2xl leading-7 text-black/72">Join the Garnet Preservation Association and the Bureau of Land Management for Garnet’s annual celebration of mining heritage. Check back closer to the event for hours and activities.</p>
+                  <h3 id={`${garnetDay2027.id}-title`} className="display-type mt-2 text-2xl sm:text-3xl md:text-4xl">{garnetDay2027.title}</h3>
+                  <time dateTime={garnetDay2027.date} className="mt-2 block text-base font-semibold text-[#3d5a3e] sm:text-lg">{garnetDay2027.displayDate}</time>
+                  <p className="mt-4 max-w-2xl leading-7 text-black/72">{garnetDay2027.summary}</p>
                 </div>
-                <figure className="max-w-[22rem]">
+                <figure className="w-40 max-w-full sm:w-48">
                   <Image
-                    src="/images/garnet-day-gold-panning.webp"
-                    alt="Children and adults holding gold pans beside a water trough outside a log building"
+                    src={garnetDay2027.image.url}
+                    alt={garnetDay2027.image.alt}
                     width={1200}
                     height={1600}
-                    sizes="(max-width: 767px) 85vw, 352px"
-                    className="h-auto w-full"
+                    sizes="(min-width: 640px) 192px, 160px"
+                    className="aspect-[4/3] w-full object-cover object-center"
                   />
-                  <figcaption className="mt-2 text-sm leading-6 text-black/65">Gold panning at Garnet. Photo supplied by Gloria Wahlin.</figcaption>
+                  <figcaption className="mt-1.5 text-xs leading-5 text-black/70 sm:text-sm">Gold panning at Garnet. {garnetDay2027.image.credit}</figcaption>
                 </figure>
               </div>
             </article>

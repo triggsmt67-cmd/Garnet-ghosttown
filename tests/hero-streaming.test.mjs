@@ -38,12 +38,15 @@ const link = ({ children, href }) => e('a', { href }, children);
 const defaultExport = value => ({ __esModule: true, default: value });
 const icons = new Proxy({}, { get: () => () => e('svg') });
 const shared = {
+  '@/lib/content/garnet-day': load('lib/content/garnet-day.ts', {}),
   '@/lib/navigation': load('lib/navigation.ts', {}),
   'next/image': defaultExport(image),
   'next/link': defaultExport(link),
   '@/components/icons': icons,
   '@/components/reveal': { Reveal: block },
 };
+const thumbnail = load('components/event-thumbnail.tsx', shared);
+shared['@/components/event-thumbnail'] = thumbnail;
 const { RouteHero } = load('components/route-hero.tsx', shared);
 shared['@/components/route-hero'] = { RouteHero };
 
@@ -86,11 +89,11 @@ for (const [path, title] of [
     const Page = load(path, {
       ...shared,
       '@/lib/content': {
-        getEvents: async () => { await waiting; return { data: [] }; },
+        getEvents: async () => { await waiting; return { data: [{ title: 'Step Back in Time', isSample: true }] }; },
         splitEvents: () => ({ upcoming: [], recent: [] }),
         getStories: async () => { await waiting; return { data: [] }; },
         getRoadReport: async () => { await waiting; return { status: 'Live road advisory' }; },
-        pickHomepageEvent: () => null,
+        pickHomepageEvent: events => events[0] ?? null,
       },
       '@/lib/content/updates': { getVisitorUpdates: async () => { await waiting; return { updates: [] }; } },
       '@/lib/content/time': {},
@@ -139,7 +142,15 @@ for (const [path, title] of [
         assert.ok(html.includes("Photo supplied by Gloria Wahlin"));
         assert.ok(!html.includes("No upcoming events"));
       }
-      if (path === 'app/page.tsx') assert.ok(html.includes('Live road advisory'));
+      if (path === 'app/page.tsx') {
+        assert.ok(html.includes('Live road advisory'));
+        assert.ok(html.includes('Garnet Day 2027'));
+        assert.ok(html.includes('garnet-day-gold-panning.webp'));
+        assert.ok(html.includes('Photo supplied by Gloria Wahlin'));
+        assert.ok(html.includes('Saturday, June 12, 2027'));
+        assert.ok(html.includes('/events#garnet-day-2027'));
+        assert.ok(!html.includes('Step Back in Time'));
+      }
     } finally {
       clearTimeout(deadline);
       release();
@@ -147,3 +158,22 @@ for (const [path, title] of [
     }
   });
 }
+
+
+test('homepage event banner shows a future event’s featured image only when supplied', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { EventBanner } = load('components/event-banner.tsx', {
+    ...shared,
+    './event-thumbnail': thumbnail,
+    './icons': icons,
+    './reveal': { Reveal: block },
+    '@/lib/content/time': { formatEventDate: () => 'September 25, 2027', formatEventDayTime: () => 'Saturday' },
+    './event-meta': { EventStatusBadge: () => null, SampleEventBadge: () => null, formatEventPrice: () => '' },
+  });
+  const event = { title: 'Future event', status: 'scheduled', startDate: '2027-09-25T10:00:00-06:00' };
+  const withImage = renderToStaticMarkup(e(EventBanner, { event: {
+    ...event, featuredImage: { url: '/future-event.webp', alt: 'Visitors at Garnet' },
+  } }));
+  assert.match(withImage, /<img[^>]+src="\/future-event.webp"[^>]+alt="Visitors at Garnet"/);
+  assert.doesNotMatch(renderToStaticMarkup(e(EventBanner, { event })), /<img|<figure/);
+});

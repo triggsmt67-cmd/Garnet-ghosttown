@@ -10,6 +10,8 @@ import { Reveal } from "@/components/reveal";
 import { CtaLink } from "@/components/cta-link";
 import { HomeHero } from "@/components/home-hero";
 import { SeasonalFieldGuide } from "@/components/seasonal-field-guide";
+import { garnetDay2027, garnetDayHasNotEnded } from "@/lib/content/garnet-day";
+import { EventThumbnail } from "@/components/event-thumbnail";
 import { EventBanner } from "@/components/event-banner";
 import { getEvents, getRoadReport, pickHomepageEvent } from "@/lib/content";
 import { eventSchema, jsonLd } from "@/lib/content/schema";
@@ -41,7 +43,8 @@ async function HomeUpdates() {
     getEvents(), getVisitorUpdates(),
   ]);
   const featuredUpdate = updates.find(item => item.featured && item.category !== "meeting" && (!item.stale || item.sample));
-  const homepageEvent = pickHomepageEvent(events);
+  const homepageEvent = pickHomepageEvent(events.filter(event => !event.isSample && !/step back in time mock event/i.test(event.title)));
+  const saveTheDate = !homepageEvent && garnetDayHasNotEnded();
 
   return (<>
       {homepageEvent && !homepageEvent.isSample && (
@@ -53,7 +56,23 @@ async function HomeUpdates() {
 
       <aside aria-label="Current visitor updates" className="border-b border-[#24352b]/15 bg-[#e9e1d1] px-5 py-6 md:px-10"><div className="mx-auto flex max-w-[82rem] flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><p className="text-xs font-semibold tracking-wider text-[#98613d] uppercase">{featuredUpdate?.sample ? "Current updates · Sample content" : "Current updates"}</p><p className="mt-2 max-w-3xl leading-7 text-[#24352b]">{featuredUpdate ? featuredUpdate.summary : "Check road and snow reports, visitor alerts, and announcements before your trip."}</p>{featuredUpdate?.verifiedAt && <p className="mt-2 text-xs text-[#625b50]">Last checked {formatEventDate(featuredUpdate.verifiedAt)}</p>}</div><Link href={featuredUpdate ? `/updates#update-${featuredUpdate.id}` : "/updates"} className="shrink-0 self-start border-b border-[#3d5a3e] pb-2 font-semibold text-[#24352b] md:self-center">{navLabels.updates} <span aria-hidden="true">→</span></Link></div></aside>
 
-      <EventBanner event={homepageEvent} />
+      {saveTheDate ? (
+        <section id="events" aria-labelledby="home-garnet-day-title" className="scroll-mt-28 bg-[#1e2f1f] px-5 py-6 text-[#f8f6f1] md:px-10">
+          <div className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-x-8 gap-y-4">
+            <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+              <EventThumbnail image={garnetDay2027.image} />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#e0c46d]">Save the date</p>
+                <h2 id="home-garnet-day-title" className="display-type mt-1 text-2xl md:text-3xl">{garnetDay2027.title}</h2>
+                <time dateTime={garnetDay2027.date} className="mt-1 block text-sm text-white/80">{garnetDay2027.displayDate}</time>
+              </div>
+            </div>
+            <Link href={`/events#${garnetDay2027.id}`} className="inline-flex min-h-11 items-center gap-2 border-b border-[#d3b350] text-sm font-semibold hover:text-[#e0c46d]">
+              Garnet Day details <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      ) : <EventBanner event={homepageEvent} />}
 
   </>);
 }

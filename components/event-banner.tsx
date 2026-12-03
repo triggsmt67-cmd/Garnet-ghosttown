@@ -4,6 +4,7 @@ import type { GarnetEvent } from "@/lib/content/types";
 import { formatEventDate, formatEventDayTime } from "@/lib/content/time";
 import { EventStatusBadge, SampleEventBadge, formatEventPrice } from "./event-meta";
 import { ArrowRight, ArrowUpRight } from "./icons";
+import { EventThumbnail } from "./event-thumbnail";
 import { Reveal } from "./reveal";
 
 /** Homepage event strip with clear section branding and calendar navigation. */
@@ -80,20 +81,23 @@ export function EventBanner({ event }: { event: GarnetEvent | null }) {
             </span>
           </time>
 
-          <div>
-            <div className="flex flex-wrap items-center gap-4">
-              <h3 className="display-type text-4xl leading-none tracking-[-0.025em] md:text-5xl">
-                {event.title}
-              </h3>
-              <EventStatusBadge status={event.status} />
-              <SampleEventBadge event={event} />
+          <div className="flex min-w-0 items-start gap-4">
+            <EventThumbnail image={event.featuredImage} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-4">
+                <h3 className="display-type text-4xl leading-none tracking-[-0.025em] md:text-5xl">
+                  {event.title}
+                </h3>
+                <EventStatusBadge status={event.status} />
+                <SampleEventBadge event={event} />
+              </div>
+              <p className="mt-4 max-w-2xl leading-7 text-white/75">{event.homepageSummary}</p>
+              {event.accessAdvisory && (
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-[#e0c46d]">
+                  {event.accessAdvisory}
+                </p>
+              )}
             </div>
-            <p className="mt-4 max-w-2xl leading-7 text-white/75">{event.homepageSummary}</p>
-            {event.accessAdvisory && (
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#e0c46d]">
-                {event.accessAdvisory}
-              </p>
-            )}
           </div>
 
           <div className="flex items-center justify-between gap-8 border-t border-white/15 pt-7 lg:block lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
