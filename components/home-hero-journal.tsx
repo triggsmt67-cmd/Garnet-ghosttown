@@ -15,7 +15,7 @@ export function HomeHeroJournal({ roadReport, conditions }: { roadReport?: HeroR
             <span>{homeHeroCopy.location}</span>
           </div>
           <h1 id="arrival-title" className="arrival-title-row">
-            <span className="display-type arrival-title">Garnet,</span>{" "}
+            <span className="display-type arrival-title">Garnet</span>{" "}
             <span className="display-type arrival-intro">a glimpse into<br /> <em>{homeHeroCopy.titleAccent}</em></span>
           </h1>
         </div>

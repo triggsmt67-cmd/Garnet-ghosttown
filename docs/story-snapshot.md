@@ -33,3 +33,7 @@ Removed `GARNET_STORY_SOURCE=snapshot` from `.env.local` so development reads Wo
 ## Local WordPress image repair — November 30, 2026
 
 Five local WordPress upload files referenced by John Leshou and Sam Ritchey were missing, while identical originals were preserved in `public/images/story-snapshot/`. Restored exactly those five files to their existing `garnet-cms.local/wp-content/uploads/2026/09` and `2026/10` paths. Existing attachment IDs, URLs, captions, credits and story text were preserved; no new media records or snapshot export were needed. Source bytes were verified against the snapshot, and direct and optimized image requests returned HTTP 200. Desktop and 390-pixel story previews and History thumbnails loaded successfully. The five pre-existing deleted grant/boardwalk assets were not restored or modified.
+
+## December 4 board review
+
+The review snapshot retains the 13 existing stories and adds the two requested review copies: Frank Davey and Armistead Mitchell and Charles Mussigbrod. The mill story includes the supplied mine photo; Davey is text-only. Frank Davey remains a draft in local WordPress. The standard exporter still excludes drafts, so a fresh export will omit that review copy until it is published in WordPress. No hosted CMS settings changed.

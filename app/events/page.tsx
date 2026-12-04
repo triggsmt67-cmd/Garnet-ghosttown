@@ -286,8 +286,8 @@ export default function EventsPage() {
               <p className="mt-3 leading-8 text-black/72">Tours are offered at no charge and are usually available from late May through mid-September, depending on the weather. Please dress appropriately and schedule in advance.</p>
               <a href="tel:4063293914" className="mt-4 inline-block border-b border-[#3d5a3e] pb-1 text-sm font-semibold hover:text-[#3d5a3e]">Call BLM at 406-329-3914 →</a>
             </div>
-            <div className="border-l-4 border-[#a36b43] pl-6">
-              <h3 className="text-lg font-semibold">Help with transportation costs</h3>
+            <div id="school-transportation-grant" className="scroll-mt-28 border-l-4 border-[#a36b43] pl-6">
+              <h3 className="text-lg font-semibold">School transportation grant</h3>
               <p className="mt-3 leading-8 text-black/72">GPA offers grants to assist with transportation costs. Once your tour is scheduled and approved, complete the Transportation Grant Application and follow the submission instructions in the form. For current details, call BLM at <a href="tel:4063293914" className="underline underline-offset-4">406-329-3914</a>.</p>
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-4">
                 <a href="/downloads/Updated_GPA-Transportation-Grant-Form.docx" download className="inline-block border-b border-[#3d5a3e] pb-1.5 text-sm font-semibold hover:text-[#3d5a3e]">Download transportation grant application (Word) ↓</a>

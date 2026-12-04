@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-10-21T23:17:24.441970+00:00",
+  "exportedAt": "2026-12-04T13:03:47.733000+00:00",
   "data": {
     "garnetStories": {
       "pageInfo": {
@@ -547,6 +547,67 @@
             ],
             "sourceLabel": null,
             "sourceUrl": null,
+            "relatedStories": null
+          }
+        },
+        {
+          "databaseId": 9231,
+          "slug": "frank-davey",
+          "title": "Frank Davey",
+          "content": "<p>Frank Aylward Davey was born in London in 1866 and grew up in Dartmouth, where his father sold groceries and tea. Davey came to the United States in 1892 and worked as a grocery clerk in Missoula before making his way to Garnet in 1901. He bought the Judson and Blaisdell General Store and purchased the Wells Hotel on June 19, 1902. He also acquired a stage line and several mining claims.</p>\n<h2>A little of everything</h2>\n<p>At Davey’s store, a miner could buy equipment and a family could shop for a wood stove, cloth, or shoes. There were boxes of fresh fruit, oysters and imported Scotch, as well as toys and penny candy. Three life-size mannequins dressed as an English family stood in the clothing section. It was an unusual sight in a Montana mining town.</p>\n<p>Davey supplied writing materials for the school and lent clothes for school plays. Residents remembered that he carried customers’ accounts through lean times. Mary Jane Adams recalled how Davey offered to supply the turkey if her mother would cook Christmas dinner for the town’s bachelors. They ate at the Wells Hotel, at long tables set with white tablecloths.</p>\n<h2>Keeping a place open</h2>\n<p>When Frank Fitzgerald returned to Garnet in 1941, Davey was still selling groceries and spending much of his time in the hotel kitchen. He no longer rented rooms, Fitzgerald recalled, but he kept a few beds made up for friends passing through.</p>\n<p>Davey died in Missoula County on September 22, 1947, at age 81. About a year later, the contents of his store and the Wells Hotel were sold at auction. What stayed in Garnet were the buildings and the memories of a shopkeeper who had kept both places going long after the boom.</p>\n",
+          "storyPhotos": [],
+          "storyDetails": {
+            "leadIn": "From fresh oysters to penny candy, Frank Davey stocked a little of everything and kept his doors open long after Garnet’s mining boom.",
+            "timeFrame": "1901–1947",
+            "startYear": 1901,
+            "storyType": [
+              "person"
+            ],
+            "mainPhoto": null,
+            "photoCredit": null,
+            "voiceQuote": null,
+            "voiceSpeaker": null,
+            "voiceSource": null,
+            "mapBuilding": [
+              "davey-store"
+            ],
+            "sourceLabel": "Garnet Preservation Association history notes; Bureau of Land Management, The Road to Garnet’s Gold; Montana death index.",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-I53-PURL-gpo159395/pdf/GOVPUB-I53-PURL-gpo159395.pdf#page=123",
+            "relatedStories": null
+          }
+        },
+        {
+          "databaseId": 9233,
+          "slug": "armistead-mitchell-and-charles-mussigbrod",
+          "title": "Armistead Mitchell and Charles Mussigbrod",
+          "content": "<p>Before they invested in Garnet’s mining district, Dr. Armistead Mitchell and Dr. Charles Mussigbrod were business partners at Warm Springs. In 1877, Montana Territory awarded them a contract to care for patients there. Mitchell had also spent time mining in California and British Columbia, and the gold discoveries in Montana drew his attention back to mining.</p>\n<h2>A mill at First Chance Gulch</h2>\n<p>In 1894, Mitchell and Charles Mussigbrod backed a ten-stamp mill at First Chance Gulch. Heavy stamps crushed the rock so the valuable minerals could be separated from it. The mill used parts from an older operation near Elk Creek, and the secondhand machinery took repeated repairs and adjustments. Charles’s son Peter, who had mining experience, worked on getting the mill running and improving it.</p>\n<p>Having a mill nearby gave mine owners another option besides processing their own ore or hauling it farther for treatment. The road to Bearmouth still mattered: it connected the district with the railroad, and heavy loads had to come down that steep route by wagon or sleigh. By 1898, the Lead King mine, which housed the mill, was owned by Peter Mussigbrod. Ore from other mines came down the mountain to the mill as well.</p>\n<h2>From mining camp to town</h2>\n<p>The Nancy Hanks strike and the development of local milling helped draw more people and investment to the district. The mill did not make the boom by itself, but it helps explain how hard-rock mining could grow around Garnet: there was a place nearby to treat the ore and a route to carry it out.</p>\n",
+          "storyPhotos": [],
+          "storyDetails": {
+            "leadIn": "Two Montana doctors backed a stamp mill at First Chance Gulch, and Charles Mussigbrod’s son Peter helped make it work.",
+            "timeFrame": "1894",
+            "startYear": 1894,
+            "storyType": [
+              "community"
+            ],
+            "mainPhoto": {
+              "node": {
+                "sourceUrl": "/images/story-snapshot/7a834899109da3bb-Mitchell-and-Mussigbrod-mine-photo.jpeg",
+                "altText": "Black-and-white photo of wooden mine buildings below a long timber track on a forested hillside.",
+                "mediaDetails": {
+                  "width": 1500,
+                  "height": 1049
+                }
+              }
+            },
+            "photoCredit": null,
+            "voiceQuote": null,
+            "voiceSpeaker": null,
+            "voiceSource": null,
+            "mapBuilding": [
+              "none"
+            ],
+            "sourceLabel": "Garnet Preservation Association history notes; Montana Historical Society, Warm Springs State Hospital records; Bureau of Land Management, The Road to Garnet’s Gold.",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-I53-PURL-gpo159395/pdf/GOVPUB-I53-PURL-gpo159395.pdf#page=69",
             "relatedStories": null
           }
         }

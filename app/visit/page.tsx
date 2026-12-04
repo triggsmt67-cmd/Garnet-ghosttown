@@ -107,7 +107,7 @@ export default function VisitPage() {
                   "Download offline maps and print your online day-pass receipt before leaving Missoula or the I-90 corridor.",
                 ],
               ].map(([label, value, note]) => (
-                <div key={label} className="border-b border-black/15 py-7 sm:pr-8 sm:odd:border-r sm:even:pl-8">
+                <div key={label} id={label === "Primary Driving Route" ? "driving-route" : undefined} className="scroll-mt-32 border-b border-black/15 py-7 sm:pr-8 sm:odd:border-r sm:even:pl-8">
                   <p className="text-[0.62rem] font-bold tracking-[0.15em] text-black/60 uppercase">{label}</p>
                   <p className="display-type mt-2 text-3xl">{value}</p>
                   <p className="mt-2 text-sm leading-6 text-black/70">{note}</p>

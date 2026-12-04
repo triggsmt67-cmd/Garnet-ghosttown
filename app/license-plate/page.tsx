@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import projects from "./projects.json";
 
@@ -33,6 +34,7 @@ export default function LicensePlatePage() {
         <a href="#garnet-projects" className="underline underline-offset-4">Work at Garnet</a>
         <a href="#grants" className="underline underline-offset-4">Apply for a grant</a>
         <a href="#funded-projects" className="underline underline-offset-4">Funded projects</a>
+        <Link href="/events#school-transportation-grant" className="underline underline-offset-4">School transportation grant</Link>
       </nav>
       <div className="mt-16 border-t border-[#24352b]/20 pt-12 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div><h2 className="display-type text-4xl">How to get yours</h2><p className="mt-4 max-w-sm leading-7 text-[#625b50]">Your county treasurer handles the request. Contact the office before you go to confirm current costs and availability.</p><a href="https://mvdmt.gov/county-treasurer-locations/" target="_blank" rel="noreferrer" className="mt-6 inline-block bg-[#3d5a3e] px-5 py-4 font-semibold text-white hover:bg-[#24352b]">Find your county treasurer ↗</a></div>

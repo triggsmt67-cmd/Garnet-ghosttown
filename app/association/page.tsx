@@ -15,8 +15,8 @@ export default function AssociationPage() {
       <section className="bg-[#1e2f1f] px-5 pt-44 pb-14 text-[#f8f6f1] md:px-10 md:pt-48">
         <div className="mx-auto grid max-w-[82rem] items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-sm font-semibold text-[#e0c46d]">Garnet Preservation Association</p>
-            <h1 className="display-type mt-4 text-5xl leading-tight md:text-6xl">About the Association</h1>
+            <p className="text-sm font-semibold text-[#e0c46d]">About us</p>
+            <h1 className="display-type mt-4 text-5xl leading-tight md:text-6xl">Garnet Preservation Association</h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/80">The Garnet Preservation Association (GPA) is a nonprofit organization of local community members dedicated to protecting and preserving Garnet Ghost Town.</p>
           </div>
           <figure>

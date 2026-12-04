@@ -253,9 +253,9 @@ export default function Home() {
                   </dd>
                 </div>
                 <div className="grid gap-3 py-7 md:grid-cols-[9rem_1fr] md:gap-8">
-                  <dt className="display-type text-2xl text-[#1e2f1f]">The road</dt>
+                  <dt className="display-type text-2xl text-[#1e2f1f]">Recommended route</dt>
                   <dd className="leading-7 text-black/72">
-                    Approach from Highway 200 at Mile Marker 22 via Garnet Range Road (11 miles).
+                    <Link href="/visit#driving-route" className="font-semibold text-[#24352b] underline underline-offset-4">Take Highway 200 to Mile Marker 22</Link>. From there, follow Garnet Range Road for 11 miles.
                     The first 3.7 miles are paved; the remaining 7.3 miles are gravel. RVs and
                     trailers should avoid the narrow, steep cliff drop-offs of Cave Gulch from I-90.
                   </dd>
