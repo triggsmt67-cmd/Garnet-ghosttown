@@ -36,6 +36,7 @@ export default function PassesAndPaymentPage() {
         <div className="mx-auto max-w-[82rem]">
           <h2 className="display-type text-4xl md:text-5xl">Admission to Garnet</h2>
           <p className="mt-6 text-xl leading-8"><strong>$10 per visitor age 16 and older.</strong> Children under 16 enter free.</p>
+          <p className="mt-4 max-w-3xl leading-8">All money generated at Garnet Ghost Town stays at Garnet to support Garnet-related expenses, restoration, and education projects.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <article className="border border-[#24352b]/20 bg-white p-6 md:p-9">
               <h3 className="display-type text-3xl">Pay ahead</h3>
@@ -45,7 +46,7 @@ export default function PassesAndPaymentPage() {
             </article>
             <article className="border border-[#24352b]/20 bg-white p-6 md:p-9">
               <h3 className="display-type text-3xl">Pay on arrival</h3>
-              <p className="mt-5 leading-8">BLM lists a card kiosk in the Garnet Ghost Town parking lot, along with cash or check payment using a recreation fee envelope. Follow the posted payment instructions when you arrive.</p>
+              <p className="mt-5 leading-8">The payment kiosk in the Garnet Ghost Town parking lot accepts credit and debit cards. You can also pay with cash or check using a recreation fee envelope. Follow the posted payment instructions when you arrive.</p>
               <p className="mt-4 leading-8">Check BLM’s visitor page before your trip for current payment and access information.</p>
               <a href="https://www.blm.gov/visit/garnet-ghost-town#fees" className={`mt-6 inline-block ${linkStyle}`}>Official BLM fee information ↗</a>
             </article>
