@@ -61,7 +61,7 @@ export default function AssociationPage() {
             <div>
               <p className="text-base leading-8 text-black/72">GPA meetings are normally held on the third Tuesday of the month at 5:30 p.m. at the Bureau of Land Management Office.</p>
               <address className="mt-6 border-l-2 border-[#d3b350] pl-5 not-italic leading-8 text-black/72">Bureau of Land Management Office<br />3255 Fort Missoula Road<br />Missoula, Montana 59804</address>
-              <p className="mt-6 text-sm leading-7 text-black/62">For meeting information, call <a href="tel:+14063293914" className="font-semibold underline underline-offset-4">406-329-3914</a> or email <a href="mailto:BLM_MT_Missoula_FO@blm.gov" className="break-all font-semibold underline underline-offset-4">BLM_MT_Missoula_FO@blm.gov</a>.</p>
+              <p className="mt-6 text-sm leading-7 text-black/62">For meeting information, email <a href="mailto:BLM_MT_Missoula_FO@blm.gov" className="break-all font-semibold underline underline-offset-4">BLM_MT_Missoula_FO@blm.gov</a>.</p>
             </div>
           </Reveal>
           <Reveal className="mt-12 grid gap-6 border-t border-black/15 pt-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
@@ -76,7 +76,7 @@ export default function AssociationPage() {
       <section className="bg-[#e9e1d1] px-5 py-14 md:px-10 md:py-20">
         <Reveal className="mx-auto grid max-w-[82rem] gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
           <h2 className="display-type leading-[0.95] section-heading">Contact the<span className="block text-[#3d5a3e]">association.</span></h2>
-          <div><address className="not-italic text-base leading-8 text-black/72"><span className="font-semibold text-[#24352b]">Garnet Preservation Association, Inc.</span><br />PO Box 18295<br />Missoula, MT 59808</address><a href="tel:+14063293914" className="mt-6 inline-block border-b border-[#98613d] pb-2 font-semibold">406-329-3914</a></div>
+          <div><address className="not-italic text-base leading-8 text-black/72"><span className="font-semibold text-[#24352b]">Garnet Preservation Association, Inc.</span><br />PO Box 18295<br />Missoula, MT 59808</address></div>
         </Reveal>
       </section>
     </main>

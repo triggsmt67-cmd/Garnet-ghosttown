@@ -51,12 +51,14 @@ const content = load('lib/content/index.ts', {
 
 test('missing, old, invalid, and future road reports retain the BLM fallback', () => {
   const now = new Date('2026-10-21T18:00:00Z');
-  assert.match(content.toRoadReport(null, now).note, /406\.329\.3914/);
+  assert.equal(content.toRoadReport(null, now).href, 'https://www.blm.gov/visit/garnet-ghost-town');
+  assert.doesNotMatch(content.toRoadReport(null, now).note, /3914/);
   for (const date of ['2026-10-01T18:00:00Z', '', 'invalid', '2026-10-22T18:00:00Z']) {
     const report = content.toRoadReport({ roadStatus: 'Open', roadNote: 'Old assurance', lastVerified: date, tone: 'open' }, now);
     assert.equal(report.needsConfirmation, true);
     assert.equal(report.tone, 'caution');
-    assert.match(report.note, /406\.329\.3914/);
+    assert.equal(report.href, 'https://www.blm.gov/visit/garnet-ghost-town');
+    assert.doesNotMatch(report.note, /3914/);
     assert.notEqual(report.status, 'Open');
   }
   const fresh = content.toRoadReport({ roadStatus: 'Access advisory', roadNote: 'Confirmed note', lastVerified: '2026-10-20T18:00:00Z', tone: 'caution' }, now);
@@ -94,4 +96,25 @@ test('story snapshot has portable media paths and no local CMS references', () =
   const paths = JSON.stringify(snapshot).match(/\/images\/story-snapshot\/[^"\\]+/g) || [];
   assert.ok(paths.length > 0);
   for (const path of paths) assert.ok(fs.existsSync('public' + path), 'Missing snapshot image: ' + path);
+});
+
+
+test('approved Ritchey corrections display from CMS and snapshot shapes without mutating sources', () => {
+  const mapper = load('lib/content/wordpress.ts', {
+    './sanitize': { sanitizeStoryHtml: html => html }, './time': {},
+  });
+  const snapshot = JSON.parse(fs.readFileSync('lib/content/story-snapshot.json', 'utf8'));
+  const saved = snapshot.data.garnetStories.nodes.find(node => node.slug === 'sam-ritchey');
+  const original = JSON.stringify(saved);
+  const mapped = mapper.mapStory(saved);
+  assert.match(mapped.bodyHtml, /In 1852, he and his brother/);
+  assert.doesNotMatch(mapped.leadIn, /39|&amp;/);
+  for (const entity of ["Montana&amp;39's", 'Montana&amp;#39;s', 'Montana&#39;s']) {
+    const node = { ...saved, content: '<p>In 1852, him and his brother left. ' + entity + '</p>', storyDetails: { ...saved.storyDetails, leadIn: entity } };
+    const story = mapper.mapStory(node);
+    assert.doesNotMatch(story.bodyHtml, /him and his brother|39|&amp;/);
+    assert.doesNotMatch(story.leadIn, /39|&amp;/);
+    assert.equal(mapper.mapStory({ ...node, slug: 'another-story' }).bodyHtml, node.content);
+  }
+  assert.equal(JSON.stringify(saved), original);
 });

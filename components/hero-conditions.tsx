@@ -14,9 +14,9 @@ const statusColor: Record<NonNullable<HeroRoadReport["tone"]>, string> = {
 
 const unavailableReport: HeroRoadReport = {
   status: "Confirm access before leaving",
-  note: "Call the BLM Missoula Field Office · 406.329.3914",
+  note: "Check official BLM visitor information before traveling",
   updatedLabel: "Road report unavailable",
-  href: "#conditions",
+  href: "https://www.blm.gov/visit/garnet-ghost-town",
   tone: "caution",
 };
 

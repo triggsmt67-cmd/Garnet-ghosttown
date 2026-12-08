@@ -36,10 +36,10 @@ const checklist: ChecklistItem[] = [
       "Expect gravel roads, rocky paths, old boardwalks, stairs, and raised thresholds. Closed-toe walking or hiking shoes are the safest choice.",
   },
   {
-    title: "An offline map and printed pass",
+    title: "An offline map and payment plan",
     tag: "No Cell Service",
     detail:
-      "Cell service disappears before the townsite. Save your route offline and print any prepaid Recreation.gov receipt before leaving the valley.",
+      "Cell service disappears before the townsite. Save your route offline and review payment options. If buying ahead, follow Recreation.gov’s instructions for showing your pass.",
   },
   {
     title: "A road-ready vehicle",
@@ -94,7 +94,7 @@ export default function VisitPage() {
                 [
                   "Admission & Passes",
                   "$10 / Free Under 16",
-                  "Visitors 16 and older pay $10; younger visitors enter free. Pay at the parking lot kiosk, use a cash envelope, or buy online and print the receipt.",
+                  "Visitors 16 and older pay $10; younger visitors enter free. Pay at the parking-lot card kiosk, use a cash/check fee envelope, or buy ahead at Recreation.gov.",
                 ],
                 [
                   "Primary Driving Route",
@@ -104,7 +104,7 @@ export default function VisitPage() {
                 [
                   "Cellular Coverage",
                   "Zero Service",
-                  "Download offline maps and print your online day-pass receipt before leaving Missoula or the I-90 corridor.",
+                  "Download offline maps and review payment options before leaving Missoula or the I-90 corridor.",
                 ],
               ].map(([label, value, note]) => (
                 <div key={label} id={label === "Primary Driving Route" ? "driving-route" : undefined} className="scroll-mt-32 border-b border-black/15 py-7 sm:pr-8 sm:odd:border-r sm:even:pl-8">
@@ -202,7 +202,7 @@ export default function VisitPage() {
             <div className="divide-y divide-black/15 border-t border-black/15">
               {checklist.map((item, index) => (
                 <Reveal key={item.title} className="py-6" delay={index * 40}>
-                  <div id={item.title === "An offline map and printed pass" ? "winter-trail-map" : undefined} className="flex scroll-mt-36 items-start gap-4">
+                  <div id={item.title === "An offline map and payment plan" ? "winter-trail-map" : undefined} className="flex scroll-mt-36 items-start gap-4">
                     <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3d5a3e]" aria-hidden="true" />
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -216,7 +216,7 @@ export default function VisitPage() {
                       <p className="mt-2 text-sm leading-relaxed text-black/65">
                         {item.detail}
                       </p>
-                      {item.title === "An offline map and printed pass" && (
+                      {item.title === "An offline map and payment plan" && (
                         <div className="mt-3 flex flex-col items-start gap-3 text-sm leading-relaxed">
                           <a href="/downloads/garnet-winter-trail-map.pdf" download className="font-semibold text-[#1e2f1f] underline underline-offset-4">
                             Download the Garnet winter trail map (PDF, 8.8 MB)

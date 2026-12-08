@@ -43,12 +43,12 @@ const seasons: Season[] = [
       },
       {
         term: "Before leaving",
-        description: "Save your pass and map while you still have cell service.",
+        description: "Save offline maps and review your payment options before leaving cell service.",
       },
     ],
     primaryLink: {
-      href: "https://www.recreation.gov/activitypass/AP23157",
-      label: "Get the day pass",
+      href: "/passes-and-payment",
+      label: "Passes and Payment",
     },
   },
   {
@@ -70,7 +70,7 @@ const seasons: Season[] = [
       },
       {
         term: "Before leaving",
-        description: "Check the forecast and call after an early storm.",
+        description: "Check the forecast and official BLM access information after an early storm.",
       },
     ],
     primaryLink: {
@@ -106,7 +106,7 @@ const seasons: Season[] = [
     },
     secondaryLink: {
       href: "tel:4063293914",
-      label: "Call the BLM",
+      label: "Cabin questions? Call the BLM",
     },
   },
   {
@@ -128,12 +128,12 @@ const seasons: Season[] = [
       },
       {
         term: "Before leaving",
-        description: "Call the Missoula Field Office for current road guidance.",
+        description: "Check official BLM visitor information for current road guidance.",
       },
     ],
     primaryLink: {
-      href: "tel:4063293914",
-      label: "Call 406.329.3914",
+      href: "https://www.blm.gov/visit/garnet-ghost-town",
+      label: "Check official access",
     },
   },
 ];

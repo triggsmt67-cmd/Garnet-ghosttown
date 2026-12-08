@@ -35,6 +35,7 @@ export default function PreservePage() {
               <p>The Garnet Preservation Association (GPA) is a nonprofit organization of local community members dedicated to protecting and preserving Garnet Ghost Town. GPA works in partnership with the Bureau of Land Management (BLM) to enhance interpretation, education, and stabilization at Garnet. Coordinated activities include historic building assessment and restoration, co-sponsoring interpretive activities, assisting with oral history collection, and offering educational and interpretive items for sale in the Visitor Center.</p>
               <p>GPA receives 100% of its annual operating funds from memberships, Garnet Ghost Town license plate sales, donations, and Visitor Center revenue. All of this income goes directly back into preservation, interpretation, and stabilization of Garnet. Contributions from people like you help keep this work going.</p>
               <nav aria-label="Ways to get involved" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#3d5a3e]">
+                <Link href="/license-plate" className="underline underline-offset-4">Get the Montana Ghost Town license plate</Link>
                 <a href="#membership" className="underline underline-offset-4">Membership</a>
                 <a href="#donations" className="underline underline-offset-4">Donations</a>
                 <a href="#history" className="underline underline-offset-4">Share history</a>
@@ -94,12 +95,14 @@ export default function PreservePage() {
 
             <div>
               <h3 className="display-type text-3xl text-[#0e1c27]">Membership options:</h3>
+              <p className="mt-3 text-sm leading-6 text-black/65">Annual membership, except the one-time lifetime option.</p>
               <dl className="mt-6 divide-y divide-black/12 border-y border-black/12">
                 {[
                   ["Individual", "$20.00"],
                   ["Family", "$30.00"],
                   ["Sponsor", "$50.00"],
                   ["Benefactor", "$100.00"],
+                  ["Lifetime", "$500.00"],
                 ].map(([name, price]) => (
                   <div key={name} className="flex items-center justify-between gap-6 py-3.5">
                     <dt className="font-semibold text-[#0e1c27]">{name}</dt>
@@ -114,7 +117,7 @@ export default function PreservePage() {
             100% of membership money and donations to GPA, a 501(c)(3) nonprofit organization, stays at Garnet and is used for its management, interpretation, and stabilization.
           </p>
           <p className="mt-3 text-sm leading-7 text-black/62">
-            For membership and application information, call <a href="tel:+14063293914" className="font-semibold underline underline-offset-4">406-329-3914</a>.
+            <Link href="/passes-and-payment#membership" className="font-semibold underline underline-offset-4">View membership and mail-in application information →</Link>
           </p>
         </Reveal>
       </section>
@@ -125,7 +128,7 @@ export default function PreservePage() {
             <h2 className="display-type leading-[0.95] section-heading">Help care for<br />what remains.</h2>
             <p className="mt-7 text-base leading-8 text-white/74">Garnet welcomes four kinds of contributions: money, time, help recording the past, and the return of artifacts that once belonged in the town.</p>
             <p className="mt-5 text-base leading-8 text-white/74">Financial donations support operating costs, restoration, preservation, interpretation, structural stabilization, historical artifact preservation, and educational programs. Your generosity helps protect Garnet’s cabins, saloons, and storefronts for generations to explore. Donations are tax deductible.</p>
-            <p className="mt-5 text-base leading-8 text-white/74">To ask about making a contribution, call <a href="tel:+14063293914" className="whitespace-nowrap font-semibold text-[#e0c46d] underline underline-offset-4">406-329-3914</a> or write to Garnet Preservation Association, Inc., PO Box 18295, Missoula, MT 59808.</p>
+            <p className="mt-5 text-base leading-8 text-white/74">To ask about making a contribution, write to Garnet Preservation Association, Inc., PO Box 18295, Missoula, MT 59808.</p>
           </div>
           <figure>
             <div className="image-reveal relative aspect-[4/3] overflow-hidden">
@@ -162,7 +165,7 @@ export default function PreservePage() {
               <p className="text-sm"><a href="https://www.blm.gov/sites/default/files/docs/2021-07/THE%20ROAD%20TO%20GARNET%27S%20GOLD%20%28002%29.pdf#page=147" className="underline underline-offset-4">Historical reference: BLM, The Road to Garnet’s Gold (2021), p. 139 ↗</a></p>
               <p>Items that have returned to Garnet include diaries, logbooks, photo albums, a mortar and pestle, watches, shoemaking supplies, and Frank Davey’s buggy. GPA purchased the buggy from a local farmer who had stored it in a barn since the auction. The association appreciates the generosity of everyone who has helped bring Garnet’s history back.</p>
               <p>If you have an artifact that once belonged in Garnet and are willing to part with it, GPA would be happy to work with you.</p>
-              <p>Have a story or an object to share? Call <a href="tel:+14063293914" className="font-semibold text-[#3d5a3e] underline underline-offset-4">406-329-3914</a> to discuss its connection to Garnet.</p>
+              <p>Have a story or an object to share? Write to GPA at PO Box 18295, Missoula, MT 59808 to discuss its connection to Garnet.</p>
             </div>
           </Reveal>
           <Reveal className="mt-14 grid items-center gap-10 border-t border-black/15 pt-12 md:grid-cols-[.8fr_1.2fr] lg:gap-16">
@@ -191,7 +194,7 @@ export default function PreservePage() {
             <p className="text-base leading-8 text-black/72">The Bureau of Land Management handles employment and seasonal volunteer positions at Garnet. The usual volunteer season runs from May 14 through October 1. Housing and an RV site may be available; confirm current openings and arrangements with BLM.</p>
             <p className="mt-5 text-base leading-8 text-black/72">Garnet is remote and has limited modern conveniences. Consider those conditions before applying. Seasonal opportunities may be listed through <a href="https://www.volunteer.gov/s/" className="font-semibold text-[#3d5a3e] underline underline-offset-4">Volunteer.gov</a>.</p>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-[#3d5a3e]">
-              <a href="tel:+14063293914" className="underline underline-offset-4">Call BLM: 406-329-3914</a>
+              <a href="https://www.blm.gov/visit/garnet-ghost-town" className="underline underline-offset-4">Official BLM visitor information ↗</a>
               <a href="mailto:BLM_MT_Missoula_FO@blm.gov" className="break-all underline underline-offset-4">Email the Missoula Field Office</a>
             </div>
             <aside className="mt-8 border-l-2 border-[#98613d] pl-5 text-sm leading-7 text-black/72">

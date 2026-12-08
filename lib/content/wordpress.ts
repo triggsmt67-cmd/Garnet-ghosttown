@@ -169,6 +169,8 @@ const MAP_BUILDINGS: MapBuildingSlug[] = [
 
 type WpStoryNode = NonNullable<WpStoriesResponse["garnetStories"]>["nodes"][number];
 
+// Approved board corrections apply to the existing story in either CMS or snapshot mode.
+// WordPress content remains untouched; synchronize its source before retiring this bridge.
 export function mapStory(node: WpStoryNode): GarnetStory | null {
   const f = node.storyDetails;
   const title = clean(htmlToText(node.title));
@@ -189,8 +191,11 @@ export function mapStory(node: WpStoryNode): GarnetStory | null {
     storyType: storyType && STORY_TYPES.includes(storyType) ? storyType : "place",
     timeFrame: clean(f.timeFrame) ?? (f.startYear ? String(f.startYear) : ""),
     startYear: typeof f.startYear === "number" ? f.startYear : 9999,
-    leadIn: clean(f.leadIn) ?? "",
-    bodyHtml: sanitizeStoryHtml(node.content ?? ""),
+    leadIn: slug === "sam-ritchey" ? htmlToText(f.leadIn)?.replace(/Montana(?:&amp;|&)(?:#?39;?)[’']?s/g, "Montana’s") ?? "" : clean(f.leadIn) ?? "",
+    bodyHtml: sanitizeStoryHtml(slug === "sam-ritchey"
+      ? (node.content ?? "").replace(/In 1852, him and his brother/g, "In 1852, he and his brother")
+        .replace(/Montana(?:&amp;|&)(?:#?39;?)[’']?s/g, "Montana’s")
+      : node.content ?? ""),
     voice: quote && speaker ? { quote, speaker, source: clean(f.voiceSource) } : undefined,
     mainPhoto: mapImage(f.mainPhoto, f.photoCredit),
     photos: (node.storyPhotos ?? []).filter(photo => photo?.id && (/^(https?:\/\/|\/images\/story-snapshot\/)/.test(photo.src))).map(photo => ({ ...photo, alt: photo.alt || photo.caption || title })),

@@ -181,7 +181,7 @@ export function VisitCards() {
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               <div className="border border-white/15 p-5">
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[#e0c46d] uppercase">Payment</p>
-                <p className="mt-2 text-sm leading-6 text-white/75">Use the parking-lot kiosk, a cash envelope, or Recreation.gov. Print a prepaid receipt for your dashboard.</p>
+                <p className="mt-2 text-sm leading-6 text-white/75">Use the parking-lot card kiosk, a cash/check fee envelope, or Recreation.gov. Follow the instructions for showing your pass.</p>
               </div>
               <div className="border border-white/15 p-5">
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[#e0c46d] uppercase">First stop</p>

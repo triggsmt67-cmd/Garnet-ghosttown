@@ -60,10 +60,10 @@ export function FireRestrictionsCard({
             Garnet. Restrictions and closures can change quickly in summer.
           </p>
           <a
-            href="tel:4063293914"
+            href="https://www.blm.gov/visit/garnet-ghost-town"
             className="mt-4 inline-flex text-[0.62rem] font-bold tracking-[0.13em] text-white/72 uppercase underline decoration-white/30 underline-offset-4"
           >
-            Field office · 406.329.3914
+            Official BLM visitor information ↗
           </a>
         </div>
         <a

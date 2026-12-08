@@ -64,12 +64,12 @@
       "category": [
         "road"
       ],
-      "summary": "Example road report only. This does not describe current road conditions. Call the BLM before traveling.",
+      "summary": "Example road report only. This does not describe current road conditions. Check the official BLM visitor page before traveling.",
       "details": "A real road report could explain the affected route, what visitors should expect, and when staff last checked it.",
       "verifiedAt": "2026-10-06T12:47:23+00:00",
       "expiresAt": null,
-      "resourceUrl": null,
-      "resourceLabel": null,
+      "resourceUrl": "https://www.blm.gov/visit/garnet-ghost-town",
+      "resourceLabel": "Official BLM visitor information",
       "meetingAt": null,
       "featureOnHomepage": false,
       "isSample": true

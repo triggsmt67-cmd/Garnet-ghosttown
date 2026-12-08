@@ -36,8 +36,6 @@ export const CONTENT_TAGS = {
 /** A road report older than this is treated as unconfirmed. */
 export const ROAD_REPORT_STALE_DAYS = 7;
 
-export const BLM_PHONE_DISPLAY = "406.329.3914";
-
 /**
  * Outage policy:
  * - WordPress not configured → mock data (local development).
@@ -141,9 +139,9 @@ export async function getVisitorStatus(): Promise<Sourced<VisitorStatus | null>>
 
 const unavailableReport: RoadReport = {
   status: "Confirm access before leaving",
-  note: `Call the BLM Missoula Field Office · ${BLM_PHONE_DISPLAY}`,
+  note: "Check official BLM visitor information before traveling",
   updatedLabel: "Road report unavailable",
-  href: "#conditions",
+  href: "https://www.blm.gov/visit/garnet-ghost-town",
   tone: "caution",
   needsConfirmation: true,
 };

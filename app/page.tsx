@@ -97,6 +97,13 @@ export default function Home() {
         <HomeUpdates />
       </Suspense>
 
+      <div className="bg-[#f2eee4] px-5 pt-8 md:px-10">
+        <Link href="/passes-and-payment" className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-3 bg-[#80512f] px-6 py-5 text-white transition-colors hover:bg-[#654025] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80512f]">
+          <span className="font-semibold">Passes and Payment</span>
+          <span className="text-sm">Day passes, payment on arrival, and membership <span aria-hidden="true">→</span></span>
+        </Link>
+      </div>
+
       <section className="overflow-hidden bg-[#f2eee4] px-5 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-[82rem]">
           <Reveal className="grid items-start gap-12 lg:grid-cols-[.82fr_1.18fr] lg:gap-16">
@@ -202,7 +209,7 @@ export default function Home() {
               Make the last decisions while you still have service.
             </h2>
             <p className="max-w-xl text-lg leading-8 text-black/72 lg:pb-2">
-              Garnet&apos;s remoteness is part of the visit. It also means your pass,
+              Garnet&apos;s remoteness is part of the visit. It also means your payment choice,
               route, fuel, water, and parking plan should be settled before the final
               mountain miles.
             </p>
@@ -219,17 +226,15 @@ export default function Home() {
                   Visitors younger than 16 enter free.
                 </p>
                 <p className="mt-9 max-w-md leading-7 text-white/78">
-                  Purchase your day pass before leaving reliable cell service, and
-                  print a paper copy to place on your vehicle dashboard. A standard pass covers
-                  admission; special living history events require a separate ticket.
+                  Pay ahead through Recreation.gov or pay on arrival at the parking-lot
+                  card kiosk or with a cash/check fee envelope. Review pass and membership
+                  options before your trip. Special living history events require a separate ticket.
                 </p>
                 <a
-                  href="https://www.recreation.gov/activitypass/AP23157"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/passes-and-payment"
                   className="group mt-8 inline-flex items-center gap-4 bg-[#f8f6f1] px-5 py-4 text-sm font-semibold text-[#18202a] transition-[background,transform] hover:-translate-y-1 hover:bg-white"
                 >
-                  Get the Recreation.gov pass
+                  See pass and payment options
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
               </div>
@@ -241,7 +246,7 @@ export default function Home() {
                   <dt className="display-type text-2xl text-[#1e2f1f]">Parking</dt>
                   <dd className="leading-7 text-black/72">
                     Spaces are limited. Arrive early on summer weekends and carpool
-                    when you can; prepaid admission does not reserve a parking space.
+                    when you can; a day pass does not reserve a parking space.
                   </dd>
                 </div>
                 <div className="grid gap-3 border-b border-[#0e1c27]/15 py-7 md:grid-cols-[9rem_1fr] md:gap-8">
@@ -270,12 +275,21 @@ export default function Home() {
                   {navLabels.visit}
                 </Link>
                 <a
-                  href="tel:4063293914"
+                  href="https://www.blm.gov/visit/garnet-ghost-town"
                   className="text-sm font-semibold text-black/70 underline decoration-black/30 underline-offset-4"
                 >
-                  BLM Missoula Field Office · 406.329.3914
+                  Official BLM visitor information ↗
                 </a>
               </div>
+              <aside aria-label="Free-land clarification" className="mb-6 border-l-2 border-[#3d5a3e] bg-[#f2eee4] px-5 py-4 text-sm leading-6 text-[#24352b]">
+                <p>Garnet does not offer free land or a place to relocate.</p>
+                <p className="mt-2">
+                  Interested in helping?{" "}
+                  <Link href="/preserve#volunteer" className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d5a3e]">
+                    View volunteer information
+                  </Link>.
+                </p>
+              </aside>
             </div>
           </Reveal>
         </div>

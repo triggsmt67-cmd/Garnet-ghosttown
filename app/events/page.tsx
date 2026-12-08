@@ -301,7 +301,7 @@ export default function EventsPage() {
             <p>Best suited for grades 3–5, the lessons can be adapted for other ages. The guide includes classroom lesson plans and field activities at Garnet, so a follow-up tour will need to be scheduled.</p>
             <p>Project Archaeology lists the curriculum guide at $29.95. Check the publisher’s page for current pricing and availability.</p>
             <a href="https://projectarchaeology.org/investigating-garnet-a-historic-mining-town/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border-b border-[#3d5a3e] pb-1.5 text-sm font-semibold text-[#1e2f1f] hover:text-[#3d5a3e]">View the curriculum at Project Archaeology <ArrowUpRight className="h-4 w-4 shrink-0" /></a>
-            <p className="text-sm">For more information, call the BLM office at <a href="tel:4063293914" className="underline underline-offset-4">406-329-3914</a>.</p>
+            <p className="text-sm">See <a href="https://www.blm.gov/visit/garnet-ghost-town" className="underline underline-offset-4">official BLM visitor information</a> for more information.</p>
           </ActivityRow>
         </div>
       </section>

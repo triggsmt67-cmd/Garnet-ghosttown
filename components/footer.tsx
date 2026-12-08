@@ -52,7 +52,7 @@ export function Footer() {
               <div className="grid gap-2">
                 <a className="hover:text-[#e0c46d]" href="https://www.blm.gov/visit/garnet-ghost-town" target="_blank" rel="noreferrer">BLM visitor page ↗</a>
                 <Link className="hover:text-[#e0c46d]" href="/association">Preservation association</Link>
-                <a className="hover:text-[#e0c46d]" href="tel:4063293914">406.329.3914</a>
+
               </div>
             </div>
           </nav>
