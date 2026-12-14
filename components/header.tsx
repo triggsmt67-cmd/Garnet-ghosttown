@@ -35,15 +35,14 @@ export function Header({ fireStatus }: { fireStatus: ReactNode }) {
         }`}
       >
         <div className="mx-auto flex max-w-[90rem] items-center justify-between px-5 md:px-10">
-          <Link href="/" className="group flex items-center gap-3 text-[#f8f6f1]">
-            <Mountain className="h-7 w-11 text-[#d3b350] transition-transform duration-500 group-hover:-translate-y-0.5" />
-            <span>
-              <span className="display-type block text-[1.45rem] leading-none font-semibold tracking-[0.02em]">
-                Garnet
-              </span>
-              <span className="mt-1 block text-[0.62rem] leading-none font-bold tracking-[0.23em] uppercase text-white/72">
-                Ghost Town · Montana
-              </span>
+          <Link
+            href="/"
+            aria-label="Garnet Preservation Association home"
+            className="group flex min-h-11 min-w-0 items-center gap-2 rounded-sm text-[#f8f6f1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d3b350] sm:gap-3"
+          >
+            <Mountain aria-hidden="true" className="h-7 w-9 shrink-0 text-[#d3b350] transition-transform duration-500 group-hover:-translate-y-0.5 sm:w-11" />
+            <span className="display-type max-w-[10rem] text-base leading-tight font-semibold sm:max-w-none sm:text-lg">
+              Garnet Preservation Association
             </span>
           </Link>
 

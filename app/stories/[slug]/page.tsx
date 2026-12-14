@@ -41,6 +41,11 @@ export default async function StoryPage({ params }: StoryPageProps) {
   const nextStory = stories.length > 1 ? stories[(index + 1) % stories.length] : null;
   const related = (story.relatedStories ?? []).filter((r) => r.slug !== story.slug);
   const building = story.mapBuilding ? getBuilding(story.mapBuilding) : undefined;
+  const mainPhoto = story.mainPhoto ?? (story.slug === "frank-davey" ? {
+    url: "/images/historic/frank-davey-outside-store.webp",
+    alt: "Frank Davey standing on a wooden boardwalk outside his store in Garnet",
+    credit: "Frank Davey outside his store in Garnet. Photo supplied by the Garnet Preservation Association.",
+  } : null);
 
   return (
     <main id="main-content">
@@ -63,21 +68,21 @@ export default async function StoryPage({ params }: StoryPageProps) {
         </Reveal>
       </section>
 
-      {story.mainPhoto && (
+      {mainPhoto && (
         <section className="bg-[#0d1218] px-5 md:px-10">
           <figure className="mx-auto max-w-[82rem] pb-12">
             <div className="relative h-[65svh] min-h-72 max-h-[52rem] overflow-hidden bg-[#0e1c27]">
               <Image
-                src={story.mainPhoto.url}
-                alt={story.mainPhoto.alt}
+                src={mainPhoto.url}
+                alt={mainPhoto.alt}
                 fill
                 priority
                 sizes="(min-width: 1312px) 82rem, 100vw"
                 className="object-contain"
               />
             </div>
-            {story.mainPhoto.credit && (
-              <figcaption className="mt-3 text-xs text-white/68">{story.mainPhoto.credit}</figcaption>
+            {mainPhoto.credit && (
+              <figcaption className="mt-3 text-xs text-white/68">{mainPhoto.credit}</figcaption>
             )}
           </figure>
         </section>

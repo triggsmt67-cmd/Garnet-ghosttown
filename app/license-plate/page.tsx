@@ -18,7 +18,7 @@ export default function LicensePlatePage() {
     <section className="bg-[#1e2f1f] px-5 pt-44 pb-14 text-[#f8f6f1] md:px-10 md:pt-48">
       <div className="mx-auto grid max-w-[82rem] items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div><p className="text-sm font-semibold text-[#e0c46d]">License Plate &amp; Grants</p><h1 className="display-type mt-4 text-5xl leading-tight md:text-6xl">A plate that helps preserve our past.</h1><p className="mt-5 max-w-xl text-lg leading-8 text-white/80">The “Explore Montana Ghost Towns” license plate is available for cars, trucks, and trailers. Your $20 contribution per plate supports Garnet Ghost Town and other historical preservation projects in Montana. Your $20 donation to the Garnet Preservation Association is tax deductible.</p></div>
-        <figure><Image src="/images/support/garnet-license-plate.png" alt="Explore Montana Ghost Towns specialty license plate, showing historic buildings at Garnet" width={1034} height={589} priority className="h-auto w-full" /><figcaption className="mt-3 text-xs text-white/70">Plate design from the Montana Motor Vehicle Division.</figcaption></figure>
+        <figure><Image src="/images/support/garnet-license-plate-photo.webp" alt="Montana Ghost Towns specialty license plate with historic buildings behind the lettering" width={1155} height={582} sizes="(min-width: 1024px) 45vw, 100vw" priority className="h-auto w-full" /><figcaption className="mt-3 text-xs text-white/70">The Montana Ghost Towns specialty plate. Photo supplied by the Garnet Preservation Association.</figcaption></figure>
       </div>
     </section>
     <section className="px-5 py-14 md:px-10 md:py-20">

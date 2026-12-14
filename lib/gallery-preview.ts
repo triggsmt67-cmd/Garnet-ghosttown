@@ -13,6 +13,14 @@ const meadow = photo("Explore-Historic-Street.webp", "Wooden buildings beside a 
 const community = photo("AAbout-Community-LIfe.webp", "People gathered outside a false-front building in an archival photograph.");
 const gathering = photo("About-Growing-Town.webp", "An archival group portrait outside a timber building.");
 const family = photo("History-family-cabin.webp", "A cabin surrounded by winter snow.");
+const snowyTown = {
+  ...photo("historic/garnet-snowy-townsite.webp", "Garnet’s townsite under snow, with the Wells Hotel in the background."),
+  alt: "Snow-covered buildings and parked vehicles along Garnet’s main street.",
+};
+const cabinDoorway = {
+  ...photo("historic/garnet-cabin-doorway-77-0003.webp", "A man and three children in a cabin doorway. The scan is labeled “Dahlbergs.” Their identities are unconfirmed."),
+  alt: "A man and three children pose in the doorway of a wooden cabin.",
+};
 const school = photo("Events-Schoolchildren.webp", "Visitors beside Garnet’s white wooden schoolhouse.");
 const spring = photo("Home-Season-Guide-Spring.webp", "Fog settling among Garnet’s cabins and evergreen trees.");
 const summer = photo("Home-Seasonal-Guide-Summer.webp", "Garnet’s townsite surrounded by green forest in summer.");
@@ -25,9 +33,9 @@ const volunteers = photo("Getinvolved-volunteer.webp", "A group in period clothi
 const music = photo("getinvolved-volunteer2.webp", "Musicians in period clothing holding their instruments.");
 
 const previewAlbums: Array<Omit<GalleryAlbum, "photoCount" | "sample" | "pageInfo" | "order">> = [
-  { slug: "historic-garnet", title: "Historic Garnet", description: "Streets, mining scenes, and faces from the photographic record.", cover: historic, photos: [historic, street, mining, miners] },
+  { slug: "historic-garnet", title: "Historic Garnet", description: "Streets, mining scenes, and faces from the photographic record.", cover: historic, photos: [historic, street, mining, miners, snowyTown] },
   { slug: "buildings-and-interiors", title: "Buildings & Interiors", description: "Weathered wood, worn thresholds, and the details still waiting inside.", cover: interior, photos: [interior, meadow, details, cabin] },
-  { slug: "life-in-garnet", title: "Life in Garnet", description: "A closer look at the people, gathering places, and everyday settings of the town.", cover: gathering, photos: [gathering, community, family, school] },
+  { slug: "life-in-garnet", title: "Life in Garnet", description: "A closer look at the people, gathering places, and everyday settings of the town.", cover: gathering, photos: [gathering, community, family, school, cabinDoorway] },
   { slug: "the-seasons", title: "The Seasons", description: "One mountain town, seen through fog, summer green, autumn gold, and snow.", cover: autumn, photos: [spring, summer, autumn, winter] },
   { slug: "preserving-garnet", title: "Preserving Garnet", description: "The buildings and small details that make this place worth caring for.", cover: preservation, photos: [preservation, cabin, stairs, details] },
   { slug: "events-and-gatherings", title: "Events & Gatherings", description: "Music, living history, and people coming together at the townsite.", cover: event, photos: [event, volunteers, music, school] },
