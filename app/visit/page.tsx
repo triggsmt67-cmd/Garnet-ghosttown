@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Compass } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
@@ -149,6 +150,14 @@ export default function VisitPage() {
             <h2 className="display-type mt-2 leading-[1.02] font-normal section-heading">
               Visitor Center Store
             </h2>
+            <Image
+              src="/images/garnet-visitor-center-store.jpg"
+              alt="Shelves of books and displays inside the Garnet Visitor Center Store"
+              width={640}
+              height={480}
+              sizes="(min-width: 1024px) 34vw, 100vw"
+              className="mt-6 h-auto w-full border border-black/15"
+            />
           </div>
           <div className="border-t border-black/15 pt-7 text-base leading-8 text-black/72">
             <p>
@@ -265,6 +274,23 @@ export default function VisitPage() {
         </div>
       </section>
       <section className="bg-[#e9e1d1] px-5 py-10 md:px-10"><div className="mx-auto max-w-[82rem]"><h2 className="display-type text-3xl">Planning an overnight winter trip?</h2><Link href="/cabin-rentals" className="mt-5 inline-block border-b border-[#98613d] pb-2 font-semibold">See winter cabin rental information →</Link></div></section>
+      <section aria-labelledby="further-reading" className="bg-[#f4f0e7] px-5 py-10 md:px-10">
+        <div className="mx-auto max-w-[82rem]">
+          <h2 id="further-reading" className="display-type text-3xl">Further reading</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <a className="font-semibold text-[#3d5a3e] underline underline-offset-4" href="https://southwestmt.com/blog/southwest-montana-ghost-towns-to-visit-in-winter/">
+                Southwest Montana Ghost Towns to Visit During the Winter
+              </a>
+            </li>
+            <li>
+              <a className="font-semibold text-[#3d5a3e] underline underline-offset-4" href="https://southwestmt.com/blog/montanas-garnet-ghost-town/">
+                Montana’s Garnet Ghost Town
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
     <aside className="bg-[#f4f0e7] px-5 py-8 text-center"><Link href="/updates" className="font-semibold underline underline-offset-4">Check current updates before your trip →</Link></aside>
     </main>
   );
