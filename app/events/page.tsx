@@ -3,11 +3,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
-import { garnetDay2027, garnetDayHasNotEnded } from "@/lib/content/garnet-day";
+import { garnetDay2027, garnetDayHasNotEnded, stepBackInTime2027, stepBackInTimeHasNotEnded } from "@/lib/content/garnet-day";
 import { Reveal } from "@/components/reveal";
 import { RouteHero } from "@/components/route-hero";
-import { LocationPhotoGallery } from "@/components/location-photo-gallery";
-import { locationPhotos } from "@/lib/location-photos";
 import { EventStatusBadge, SampleEventBadge, formatEventPrice } from "@/components/event-meta";
 import {
   formatEventDate,
@@ -114,11 +112,13 @@ function EventRow({ event, index, past = false }: { event: GarnetEvent; index: n
 async function EventsCalendar() {
   const { data: events } = await getEvents();
   const { upcoming, recent } = splitEvents(events);
-  const calendarEvents = upcoming.map(event =>
-    /step back in time mock event/i.test(event.title)
-      ? { ...event, isSample: true }
-      : event,
-  );
+  // Gloria supplied the actual 2027 date; the earlier mock for that program
+  // must not compete with it. Leave the CMS record untouched.
+  const isStepBackMock = (event: GarnetEvent) =>
+    /step back in time mock event/i.test(event.title) ||
+    (event.isSample && /^step back in time\b/i.test(event.title.trim()));
+  const calendarEvents = upcoming.filter(event => !isStepBackMock(event));
+  const recentEvents = recent.filter(event => !isStepBackMock(event));
   const showSample = calendarEvents.some(event => event.isSample);
 
   const showGarnetDaySaveTheDate =
@@ -128,6 +128,10 @@ async function EventsCalendar() {
       /^garnet (?:appreciation )?days?\b/i.test(event.title.trim()) &&
       formatEventDate(event.startDate) === "June 12, 2027",
     );
+
+  const showStepBackSaveTheDate = stepBackInTimeHasNotEnded() &&
+    !calendarEvents.some(event => !event.isSample && /^step back in time\b/i.test(event.title.trim()) &&
+      formatEventDate(event.startDate) === "September 25, 2027");
 
   return (<>
           {showSample && (
@@ -142,7 +146,7 @@ async function EventsCalendar() {
                 <EventRow key={event.id} event={event} index={i} />
               ))}
             </div>
-          ) : !showGarnetDaySaveTheDate ? (
+          ) : !showGarnetDaySaveTheDate && !showStepBackSaveTheDate ? (
             <p className="mt-14 border-y border-[#0e1c27]/12 py-10 text-lg text-black/70">
               No upcoming events are currently scheduled. New events are posted here as
               soon as they are confirmed.
@@ -173,13 +177,22 @@ async function EventsCalendar() {
             </article>
           )}
 
-          {recent.length > 0 && (
+          {showStepBackSaveTheDate && (
+            <article id={stepBackInTime2027.id} aria-labelledby={`${stepBackInTime2027.id}-title`} className="mt-6 scroll-mt-36 border border-[#a36b43]/40 bg-[#f4f0e7] p-4 sm:p-6 md:p-8">
+              <p className="text-xs font-bold tracking-[0.12em] text-[#96503a] uppercase">Save the date</p>
+              <h3 id={`${stepBackInTime2027.id}-title`} className="display-type mt-2 text-2xl sm:text-3xl md:text-4xl">{stepBackInTime2027.title}</h3>
+              <time dateTime={stepBackInTime2027.date} className="mt-2 block font-semibold text-[#3d5a3e]">{stepBackInTime2027.displayDate}</time>
+              <p className="mt-4 max-w-2xl leading-7 text-black/72">{stepBackInTime2027.summary}</p>
+            </article>
+          )}
+
+          {recentEvents.length > 0 && (
             <div className="mt-20">
               <h3 className="text-[0.68rem] font-bold tracking-[0.18em] text-black/60 uppercase">
                 Recent events
               </h3>
               <div className="mt-4 divide-y divide-[#0e1c27]/12 border-y border-[#0e1c27]/12">
-                {recent.map((event, i) => (
+                {recentEvents.map((event, i) => (
                   <EventRow key={event.id} event={event} index={i} past />
                 ))}
               </div>
@@ -306,31 +319,14 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section id="trails" className="scroll-mt-28 bg-white px-5 py-16 md:px-10 md:py-20">
+      <section id="trails" className="scroll-mt-28 bg-white px-5 py-10 md:px-10 md:py-14">
         <div className="mx-auto max-w-[82rem]">
-          <Reveal className="mb-10">
-            <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-[#3d5a3e] uppercase">Beyond the town</p>
-            <h2 className="display-type section-heading leading-[0.98] tracking-[-0.035em]">Nature hikes &amp; trails</h2>
-          </Reveal>
-          <ActivityRow id="warren-park-trail" title="Warren Park Trail" note="Allow 2–3 hours round trip · Somewhat difficult">
-            <p>Starting at the main parking lot, this trail passes through open areas, thick trees, and a small mountain spring near the remains of an old miner’s cabin before ending at Warren Park.</p>
-            <p>Edward Brook Warren, an early miner who lived approximately a mile and a half from Garnet, built the trail to attract visitors to his home. His park included long picnic tables, a bench around a tree trunk, swings made from narrow poles, and a glider.</p>
-            <p>More than a hundred years ago, Garnet families hiked here to picnic and enjoy the view overlooking the Blackfoot River Valley. Visitors can still make the hike and enjoy the view today.</p>
-            <p>Explore Mary Jane Adams Morin’s recollections of Garnet, including picnics at Warren Park, in her <a href="https://scholarworks.umt.edu/garnet_oralhistory/2/" className="font-semibold underline underline-offset-4">1999 oral-history interview at the University of Montana</a>.</p>
-            <p className="border-l-4 border-[#a36b43] pl-5 text-sm font-semibold text-[#1e2f1f]">This trail is somewhat difficult to hike and is not wheelchair accessible.</p>
-            <LocationPhotoGallery photos={locationPhotos["warren-park"]} label="Warren Park Trail photos" />
-          </ActivityRow>
-          <ActivityRow title="Sierra Mine Loop Trail" note="Allow about one hour · Loop from the parking lot">
-            <p>Explore two old mining claims dating to 1872 and 1884: the Sierra Claim and the Forest Lode Claim. From the main parking lot, cross the road and follow the signs to the trail.</p>
-            <p>Pick up the Self-Guided Interpretive Trail brochure at the Garnet Visitor Center. Match the numbered signposts along the route with the corresponding numbers in the brochure to learn about the area’s history. The loop circles back to the parking lot.</p>
-          </ActivityRow>
-          <ActivityRow title="Placer Trail" note="Allow about one hour · Branches from the Warren Park trail">
-            <p>On the return from Warren Park, a fork offers two routes: stay left to return to the parking lot, or turn right onto the Placer Trail. The trail winds around the mountainside, crosses bridges, and passes private property and old cabins before ending at the Visitor Center in town.</p>
-            <p>Placer mining was the earliest mining activity in this area. Miners washed stream gravel with water, leaving the gold behind. Along the hike, take time to listen to birds and watch for wildlife.</p>
-          </ActivityRow>
-          <div className="border-t border-[#0e1c27]/15 bg-[#f2eee4] p-6 md:p-8">
-            <h3 className="text-lg font-semibold">Before you head out</h3>
-            <p className="mt-3 max-w-3xl leading-8 text-black/72">Wear comfortable shoes and dress for changing mountain weather. Bring extra layers, such as a sweater or jacket. For current trail conditions and questions about access, contact BLM at <a href="tel:4063293914" className="underline underline-offset-4">406-329-3914</a>.</p>
+          <h2 className="display-type text-3xl md:text-4xl">Nature hikes &amp; trails</h2>
+          <p className="mt-4 max-w-2xl leading-7 text-black/72">Find self-guided trail information, photos, and preparation tips on Things to Do.</p>
+          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm font-semibold text-[#3d5a3e]">
+            <Link id="warren-park-trail" href="/explore#warren-park-trail" className="scroll-mt-36 underline underline-offset-4">Warren Park Trail →</Link>
+            <Link id="sierra-mine-loop" href="/explore#sierra-mine-loop" className="scroll-mt-36 underline underline-offset-4">Sierra Mine Loop Trail →</Link>
+            <Link href="/explore#placer-trail" className="underline underline-offset-4">Placer Trail →</Link>
           </div>
         </div>
       </section>

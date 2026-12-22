@@ -10,7 +10,7 @@ import { Reveal } from "@/components/reveal";
 import { CtaLink } from "@/components/cta-link";
 import { HomeHero } from "@/components/home-hero";
 import { SeasonalFieldGuide } from "@/components/seasonal-field-guide";
-import { garnetDay2027, garnetDayHasNotEnded } from "@/lib/content/garnet-day";
+import { garnetDay2027, garnetDayHasNotEnded, stepBackInTime2027, stepBackInTimeHasNotEnded } from "@/lib/content/garnet-day";
 import { EventThumbnail } from "@/components/event-thumbnail";
 import { EventBanner } from "@/components/event-banner";
 import { getEvents, getRoadReport, pickHomepageEvent } from "@/lib/content";
@@ -43,36 +43,52 @@ async function HomeUpdates() {
     getEvents(), getVisitorUpdates(),
   ]);
   const featuredUpdate = updates.find(item => item.featured && item.category !== "meeting" && (!item.stale || item.sample));
-  const homepageEvent = pickHomepageEvent(events.filter(event => !event.isSample && !/step back in time mock event/i.test(event.title)));
-  const saveTheDate = !homepageEvent && garnetDayHasNotEnded();
+  const realEvents = events.filter(event => !event.isSample && !/step back in time mock event/i.test(event.title));
+  const dates = [
+    { ...garnetDay2027, active: garnetDayHasNotEnded(), pattern: /^garnet (?:appreciation )?days?\b/i },
+    { ...stepBackInTime2027, active: stepBackInTimeHasNotEnded(), pattern: /^step back in time\b/i, image: undefined },
+  ].filter(item => item.active);
+  const matched = (item: typeof dates[number]) => realEvents.find(event =>
+    item.pattern.test(event.title.trim()) && formatEventDate(event.startDate) === item.displayDate.replace(/^Saturday, /, ""),
+  );
+  const homepageEvent = pickHomepageEvent(realEvents.filter(event => !dates.some(item => matched(item)?.id === event.id)));
 
   return (<>
-      {homepageEvent && !homepageEvent.isSample && (
+      {[homepageEvent, ...dates.map(matched)].filter(event => event != null && !event.isSample).map(event => (
         <script
+          key={event!.id}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(eventSchema(homepageEvent)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(eventSchema(event!)) }}
         />
-      )}
+      ))}
 
       <aside aria-label="Current visitor updates" className="border-b border-[#24352b]/15 bg-[#e9e1d1] px-5 py-6 md:px-10"><div className="mx-auto flex max-w-[82rem] flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><p className="text-xs font-semibold tracking-wider text-[#98613d] uppercase">{featuredUpdate?.sample ? "Current updates · Sample content" : "Current updates"}</p><p className="mt-2 max-w-3xl leading-7 text-[#24352b]">{featuredUpdate ? featuredUpdate.summary : "Check road and snow reports, visitor alerts, and announcements before your trip."}</p>{featuredUpdate?.verifiedAt && <p className="mt-2 text-xs text-[#625b50]">Last checked {formatEventDate(featuredUpdate.verifiedAt)}</p>}</div><Link href={featuredUpdate ? `/updates#update-${featuredUpdate.id}` : "/updates"} className="shrink-0 self-start border-b border-[#3d5a3e] pb-2 font-semibold text-[#24352b] md:self-center">{navLabels.updates} <span aria-hidden="true">→</span></Link></div></aside>
 
-      {saveTheDate ? (
-        <section id="events" aria-labelledby="home-garnet-day-title" className="scroll-mt-28 bg-[#1e2f1f] px-5 py-6 text-[#f8f6f1] md:px-10">
-          <div className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-x-8 gap-y-4">
-            <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-              <EventThumbnail image={garnetDay2027.image} />
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#e0c46d]">Save the date</p>
-                <h2 id="home-garnet-day-title" className="display-type mt-1 text-2xl md:text-3xl">{garnetDay2027.title}</h2>
-                <time dateTime={garnetDay2027.date} className="mt-1 block text-sm text-white/80">{garnetDay2027.displayDate}</time>
-              </div>
-            </div>
-            <Link href={`/events#${garnetDay2027.id}`} className="inline-flex min-h-11 items-center gap-2 border-b border-[#d3b350] text-sm font-semibold hover:text-[#e0c46d]">
-              Garnet Day details <span aria-hidden="true">→</span>
-            </Link>
+      {dates.length > 0 && (
+        <section id="events" aria-label="Upcoming events at Garnet" className="scroll-mt-28 bg-[#1e2f1f] px-5 py-3 text-[#f8f6f1] md:px-10">
+          <div className="mx-auto max-w-[82rem] divide-y divide-white/15">
+            {dates.map(item => {
+              const event = matched(item);
+              return (
+                <div key={item.id} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
+                  <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+                    {item.image && <EventThumbnail image={item.image} />}
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#e0c46d]">{event?.status === "cancelled" ? "Cancelled" : event?.status === "postponed" ? "Postponed" : event?.status === "sold_out" ? "Sold out" : "Save the date"}</p>
+                      <h2 className="display-type mt-1 text-2xl md:text-3xl">{item.title}</h2>
+                      <time dateTime={item.date} className="mt-1 block text-sm text-white/80">{item.displayDate}</time>
+                    </div>
+                  </div>
+                  <Link href={event ? "/events#calendar" : `/events#${item.id}`} className="inline-flex min-h-11 items-center gap-2 border-b border-[#d3b350] text-sm font-semibold hover:text-[#e0c46d]">
+                    {item.id === garnetDay2027.id ? "Garnet Day details" : "Step Back in Time details"} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </section>
-      ) : <EventBanner event={homepageEvent} />}
+      )}
+      {(homepageEvent || dates.length === 0) && <EventBanner event={homepageEvent} sectionId={dates.length > 0 ? "featured-event" : "events"} />}
 
   </>);
 }
@@ -98,10 +114,16 @@ export default function Home() {
       </Suspense>
 
       <div className="bg-[#f2eee4] px-5 pt-8 md:px-10">
-        <Link href="/passes-and-payment" className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-3 bg-[#80512f] px-6 py-5 text-white transition-colors hover:bg-[#654025] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80512f]">
-          <span className="font-semibold">Passes and Payment</span>
-          <span className="text-sm">Day passes, payment on arrival, and membership <span aria-hidden="true">→</span></span>
-        </Link>
+        <div className="mx-auto grid max-w-[82rem] gap-3 lg:grid-cols-[1fr_auto]">
+          <Link href="/passes-and-payment" className="flex flex-wrap items-center justify-between gap-3 bg-[#555653] px-6 py-5 text-white transition-colors hover:bg-[#41423f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#555653]">
+            <span className="font-semibold">Passes and Payment</span>
+            <span className="text-sm">Day passes, payment on arrival, and membership <span aria-hidden="true">→</span></span>
+          </Link>
+          <Link href="/license-plate" className="group flex items-center gap-4 border border-[#24352b]/20 bg-white px-4 py-3 text-[#24352b] transition-colors hover:border-[#3d5a3e] hover:bg-[#e9e1d1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d5a3e]">
+            <Image src="/images/support/garnet-license-plate-photo.webp" alt="Explore Montana Ghost Towns specialty license plate" width={1155} height={582} sizes="112px" className="h-auto w-28 shrink-0 border border-black/10" />
+            <span><span className="block font-semibold">Support Garnet</span><span className="mt-1 block text-sm underline underline-offset-4">Get the specialty plate <span aria-hidden="true">→</span></span></span>
+          </Link>
+        </div>
       </div>
 
       <section className="overflow-hidden bg-[#f2eee4] px-5 py-16 md:px-10 md:py-20">

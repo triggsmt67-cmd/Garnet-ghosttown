@@ -8,11 +8,11 @@ import { EventThumbnail } from "./event-thumbnail";
 import { Reveal } from "./reveal";
 
 /** Homepage event strip with clear section branding and calendar navigation. */
-export function EventBanner({ event }: { event: GarnetEvent | null }) {
+export function EventBanner({ event, sectionId = "events" }: { event: GarnetEvent | null; sectionId?: string }) {
   if (!event) {
     return (
       <section
-        id="events"
+        id={sectionId}
         className="scroll-mt-28 border-b border-white/10 bg-[#1e2f1f] px-5 py-12 text-[#f8f6f1] md:px-10 md:py-16"
       >
         <div className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-6">
@@ -44,7 +44,7 @@ export function EventBanner({ event }: { event: GarnetEvent | null }) {
 
   return (
     <section
-      id="events"
+      id={sectionId}
       className="scroll-mt-28 overflow-hidden border-b border-white/10 bg-[#1e2f1f] px-5 py-14 text-[#f8f6f1] md:px-10 md:py-16"
     >
       <div className="mx-auto max-w-[82rem]">

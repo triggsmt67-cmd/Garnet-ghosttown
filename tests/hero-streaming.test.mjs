@@ -141,6 +141,9 @@ for (const [path, title] of [
         assert.ok(html.includes("Saturday, June 12, 2027"));
         assert.ok(html.includes("Photo supplied by Gloria Wahlin"));
         assert.ok(!html.includes("No upcoming events"));
+        assert.ok(html.includes("Saturday, September 25, 2027"));
+        assert.ok(html.includes("/explore#warren-park-trail"));
+        assert.ok(!html.includes("scholarworks.umt.edu/garnet_oralhistory/2/"));
       }
       if (path === 'app/page.tsx') {
         assert.ok(html.includes('Live road advisory'));
@@ -149,7 +152,10 @@ for (const [path, title] of [
         assert.ok(html.includes('Photo supplied by Gloria Wahlin'));
         assert.ok(html.includes('Saturday, June 12, 2027'));
         assert.ok(html.includes('/events#garnet-day-2027'));
-        assert.ok(!html.includes('Step Back in Time'));
+        assert.ok(html.includes('Saturday, September 25, 2027'));
+        assert.ok(html.includes('/events#step-back-in-time-2027'));
+        assert.ok(html.indexOf('Garnet Day 2027') < html.indexOf('Step Back in Time 2027'));
+        assert.ok(html.includes('/images/support/garnet-license-plate-photo.webp'));
       }
     } finally {
       clearTimeout(deadline);
@@ -176,4 +182,12 @@ test('homepage event banner shows a future event’s featured image only when su
   } }));
   assert.match(withImage, /<img[^>]+src="\/future-event.webp"[^>]+alt="Visitors at Garnet"/);
   assert.doesNotMatch(renderToStaticMarkup(e(EventBanner, { event })), /<img|<figure/);
+});
+
+test('fall save-the-date remains visible after Garnet Day ends', () => {
+  const { garnetDayHasNotEnded, stepBackInTimeHasNotEnded } = load('lib/content/garnet-day.ts', {});
+  assert.equal(garnetDayHasNotEnded(new Date('2027-06-13T06:00:00Z')), false);
+  assert.equal(stepBackInTimeHasNotEnded(new Date('2027-06-13T06:00:00Z')), true);
+  assert.equal(stepBackInTimeHasNotEnded(new Date('2027-09-26T05:59:59Z')), true);
+  assert.equal(stepBackInTimeHasNotEnded(new Date('2027-09-26T06:00:00Z')), false);
 });

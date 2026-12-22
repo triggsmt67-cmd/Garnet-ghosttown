@@ -1,3 +1,5 @@
+import { LocationPhotoGallery } from "@/components/location-photo-gallery";
+import { locationPhotos } from "@/lib/location-photos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaLink } from "@/components/cta-link";
@@ -15,9 +17,9 @@ export const metadata: Metadata = {
 type Activity = { title: string; tag: string; copy: string; detail?: string; href?: string; action?: string };
 const experiences: Activity[] = [
   {title: "Walk the Historic Street", tag: "At Garnet", copy: "Visit the hotel, saloon, store, schoolhouse, and family cabins.", detail: "Look for newspaper insulation, worn doorways, and household objects. Open buildings vary with the season. Leave artifacts where you find them."},
-  {title: "Sierra Mine Loop Trail", tag: "Starts at the parking lot", copy: "Follow numbered stops through two early mining claims.", detail: "Collect the interpretive brochure at the Visitor Center. Cross the road from the parking lot and follow signs to the Sierra and Forest Lode claims, dating to 1872 and 1884. Match the numbered posts to the brochure."},
-  {title: "Warren Park Trail", tag: "Allow 2–3 hours round trip", copy: "Walk through forest to a park where Garnet families once picnicked.", detail: "Edward Brook Warren built a cabin and mine nearby, then created a park with tables, benches, swings, and a glider. The trail from the main parking lot passes a spring and cabin remains. Expect uneven ground and climbs. Bring water and lunch."},
-  {title: "Placer Trail", tag: "Allow about one hour", copy: "Extend your walk from the Sierra Mine Loop to the Visitor Center.", detail: "At the trail split, continue right onto the Placer Trail. It crosses bridges and passes cabins and private property. Stay on the trail and respect property boundaries. Placer mining used water to separate gold from gravel."},
+  {title: "Sierra Mine Loop Trail", tag: "About one hour · parking lot loop", copy: "Follow numbered stops through two early mining claims.", detail: "Collect the interpretive brochure at the Visitor Center. Cross the road from the parking lot and follow signs to the Sierra and Forest Lode claims, dating to 1872 and 1884. Match the numbered posts to the brochure. The loop circles back to the parking lot."},
+  {title: "Warren Park Trail", tag: "2–3 hours round trip · somewhat difficult", copy: "Walk through forest to a park where Garnet families once picnicked and enjoyed views of the Blackfoot River Valley.", detail: "Edward Brook Warren, an early miner who lived about a mile and a half from Garnet, built a trail to his home and created a park with picnic tables, a bench around a tree trunk, swings, and a glider. The trail from the main parking lot passes a spring and cabin remains. Expect uneven ground and climbs. The trail is not wheelchair accessible. Bring water and lunch."},
+  {title: "Placer Trail", tag: "Allow about one hour", copy: "Extend your walk from the Sierra Mine Loop to the Visitor Center.", detail: "The Placer Trail branches from the Sierra Mine Loop and ends at the Visitor Center. It crosses bridges and passes cabins and private property. Stay on the trail and respect property boundaries. Placer mining used water to separate gold from gravel."},
   {title: "Garnet Day", tag: "Check confirmed dates", copy: "Join a community event hosted by the BLM and Garnet Preservation Association.", detail: "Traditionally held in June. Check the events page for current plans.", href: "/events", action: "See events"},
 ];
 const nearby: Activity[] = [
@@ -99,7 +101,9 @@ export default function ExplorePage() {
               <a href="/downloads/garnet-walking-tour.pdf" download>Download for offline use</a>
             </div>
           </section>
-          <div className="mt-16 divide-y divide-black/15 border-y border-black/15">
+          <section id="trails" aria-labelledby="trails-heading" className="mt-16 scroll-mt-36">
+            <h2 id="trails-heading" className="display-type text-4xl md:text-5xl">Self-guided trails &amp; activities</h2>
+            <div className="mt-6 divide-y divide-black/15 border-y border-black/15">
             {experiences.map((item, index) => (
               <Reveal
                 key={item.title}
@@ -107,15 +111,29 @@ export default function ExplorePage() {
                 delay={index * 90}
               >
                 <div>
-                  <h3 id={item.href === "/events" ? "events" : undefined} className="display-type scroll-mt-36 text-3xl font-normal text-[#0e1c27] md:text-4xl">{item.title}</h3>
+                  <h3 id={item.title === "Sierra Mine Loop Trail" ? "sierra-mine-loop" : item.title === "Warren Park Trail" ? "warren-park-trail" : item.title === "Placer Trail" ? "placer-trail" : item.href === "/events" ? "events" : undefined} className="display-type scroll-mt-36 text-3xl font-normal text-[#0e1c27] md:text-4xl">{item.title}</h3>
                   <span className="mt-2 inline-block rounded-full bg-[#3d5a3e]/10 px-2.5 py-0.5 text-[0.62rem] font-bold tracking-[0.12em] uppercase text-[#3d5a3e]">
                     {item.tag}
                   </span>
                 </div>
-                <div><p className="max-w-2xl text-sm leading-7 text-black/65">{item.copy}</p><ReadMore item={item} /></div>
+                <div>
+                  <p className="max-w-2xl text-sm leading-7 text-black/65">{item.copy}</p>
+                  <ReadMore item={item} />
+                  {item.title === "Warren Park Trail" && (
+                    <div className="mt-5 space-y-5">
+                      <p className="text-sm leading-7 text-black/70">Hear Mary Jane Adams Morin recall Garnet, including picnics at Warren Park, in her <a href="https://scholarworks.umt.edu/garnet_oralhistory/2/" className="font-semibold underline underline-offset-4">1999 oral-history interview (audio and transcript)</a> at the University of Montana.</p>
+                      <LocationPhotoGallery photos={locationPhotos["warren-park"]} label="Warren Park Trail photos" />
+                    </div>
+                  )}
+                </div>
               </Reveal>
             ))}
-          </div>
+            </div>
+            <div className="mt-6 bg-[#f2eee4] p-6">
+              <h3 className="font-semibold">Before you head out</h3>
+              <p className="mt-2 max-w-3xl text-sm leading-7 text-black/72">Wear sturdy shoes, bring water and extra layers, and check <a href="https://www.blm.gov/visit/garnet-ghost-town" className="underline underline-offset-4">official BLM visitor information</a> for current trail conditions and access.</p>
+            </div>
+          </section>
         </div>
       </section>
 

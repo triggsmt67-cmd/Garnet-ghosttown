@@ -14,12 +14,12 @@ const membershipOptions = [
   ["Benefactor", "$100", "per year"],
   ["Lifetime", "$500", "one-time membership"],
 ];
-const linkStyle = "font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80512f]";
+const linkStyle = "font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#555653]";
 
 export default function PassesAndPaymentPage() {
   return (
     <main id="main-content" className="bg-[#f2eee4] text-[#24352b]">
-      <header className="bg-[#80512f] px-5 pt-44 pb-14 text-white md:px-10 md:pt-48 md:pb-20">
+      <header className="bg-[#555653] px-5 pt-44 pb-14 text-white md:px-10 md:pt-48 md:pb-20">
         <div className="mx-auto max-w-[82rem]">
           <Link href="/visit" className="text-sm font-semibold underline underline-offset-4">Plan Your Visit</Link>
           <h1 className="display-type mt-7 text-5xl leading-[.98] tracking-[-.035em] md:text-7xl">Passes and Payment</h1>

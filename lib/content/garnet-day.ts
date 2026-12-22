@@ -15,3 +15,15 @@ export const garnetDay2027 = {
 export function garnetDayHasNotEnded(now = new Date()) {
   return now.getTime() < Date.parse("2027-06-13T00:00:00-06:00");
 }
+
+export const stepBackInTime2027 = {
+  id: "step-back-in-time-2027",
+  title: "Step Back in Time 2027",
+  date: "2027-09-25",
+  displayDate: "Saturday, September 25, 2027",
+  summary: "Save the date for Garnet’s fall living-history program. Event details and ticket information will be announced closer to the date.",
+};
+
+export function stepBackInTimeHasNotEnded(now = new Date()) {
+  return now.getTime() < Date.parse("2027-09-26T00:00:00-06:00");
+}
