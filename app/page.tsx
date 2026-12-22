@@ -115,9 +115,15 @@ export default function Home() {
 
       <div className="bg-[#f2eee4] px-5 pt-8 md:px-10">
         <div className="mx-auto grid max-w-[82rem] gap-3 lg:grid-cols-[1fr_auto]">
-          <Link href="/passes-and-payment" className="flex flex-wrap items-center justify-between gap-3 bg-[#555653] px-6 py-5 text-white transition-colors hover:bg-[#41423f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#555653]">
-            <span className="font-semibold">Passes and Payment</span>
-            <span className="text-sm">Day passes, payment on arrival, and membership <span aria-hidden="true">→</span></span>
+          <Link href="/passes-and-payment" className="group flex min-w-0 items-center justify-between gap-5 border border-[#555653]/40 border-l-4 border-l-[#555653] bg-[#dedcd4] px-5 py-4 text-[#24352b] transition-colors hover:border-[#3d5a3e] hover:bg-[#d2d4cb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d5a3e] sm:px-6">
+            <span className="min-w-0">
+              <span className="block text-[0.65rem] font-bold uppercase tracking-[0.15em] text-[#555653]">Plan your visit</span>
+              <span className="display-type mt-1 block text-2xl leading-tight md:text-3xl">Passes and Payment</span>
+              <span className="mt-1 block text-sm leading-5 text-[#394039]">Day passes, payment on arrival, and membership</span>
+            </span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#3d5a3e]/50 text-[#24352b] transition-colors group-hover:bg-[#24352b] group-hover:text-white" aria-hidden="true">
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
           </Link>
           <Link href="/license-plate" className="group flex items-center gap-4 border border-[#24352b]/20 bg-white px-4 py-3 text-[#24352b] transition-colors hover:border-[#3d5a3e] hover:bg-[#e9e1d1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d5a3e]">
             <Image src="/images/support/garnet-license-plate-photo.webp" alt="Explore Montana Ghost Towns specialty license plate" width={1155} height={582} sizes="112px" className="h-auto w-28 shrink-0 border border-black/10" />
