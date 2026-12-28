@@ -1,4 +1,4 @@
-import { links, involvementLinks } from "@/lib/navigation";
+import { links, involvementLinks, facebookUrl } from "@/lib/navigation";
 import Link from "next/link";
 import { Mountain } from "./icons";
 import { PageClosing } from "./page-closing";
@@ -25,6 +25,7 @@ export function Footer() {
               About 35 miles east of Missoula, with the final 10–11 miles on mountain
               gravel. Check conditions before leaving pavement.
             </p>
+            <a href={facebookUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#e0c46d] underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d3b350]">Follow Garnet on Facebook <span aria-hidden="true">↗</span></a>
           </div>
           <nav aria-label="Footer navigation" className="grid gap-x-8 gap-y-8 min-[360px]:grid-cols-2 sm:grid-cols-3">
             {links.map(section => (

@@ -357,8 +357,8 @@ button:focus-visible {
   .arrival-kicker { font-size: .58rem; letter-spacing: .12em; }
   .arrival-location { display: none; }
   .arrival-title-row { display: block; padding-top: 1.6rem; }
-  .arrival-title { font-size: 27vw; }
-  .arrival-intro { margin-top: 1.5rem; font-size: 1.65rem; }
+  .arrival-title { display: block; font-size: 27vw; }
+  .arrival-intro { display: block; margin-top: 1.5rem; font-size: 1.65rem; }
   .arrival-intro br { display: none; }
   .arrival-landscape { min-height: 39rem; }
   .arrival-photo { object-position: 60% center; }

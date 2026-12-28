@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Mountain, Wheelchair } from "./icons";
 import type { ReactNode } from "react";
 
-import { links, involvementLinks } from "@/lib/navigation";
+import { links, involvementLinks, facebookUrl } from "@/lib/navigation";
 
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=46.82559,-113.33945";
 
@@ -154,6 +154,7 @@ export function Header({ fireStatus }: { fireStatus: ReactNode }) {
               <Wheelchair className="h-7 w-7 shrink-0" />
               <span>Accessibility at Garnet</span>
             </a>
+            <a href={facebookUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="flex min-h-14 items-center justify-between border-b border-white/10 py-4 text-base font-semibold text-[#e0c46d] hover:text-white">Follow Garnet on Facebook <ArrowUpRight aria-hidden="true" className="h-5 w-5" /></a>
             <a href={directionsUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="inline-flex items-center gap-2 bg-[#3d5a3e] px-4 py-3 text-sm font-bold text-white">
               Get directions <ArrowUpRight className="h-4 w-4" />
             </a>

@@ -7,6 +7,8 @@ export const navLabels = {
   cabins: "Winter cabin rentals",
 } as const;
 
+export const facebookUrl = "https://www.facebook.com/garnetghosttown.montana";
+
 type NavLink = { href: string; label: string };
 export const links: (NavLink & { children?: NavLink[] })[] = [
   {
