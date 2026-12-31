@@ -1,3 +1,5 @@
+import { Analytics } from "./analytics";
+import { isIndexable } from "@/lib/site";
 import { links, involvementLinks, facebookUrl } from "@/lib/navigation";
 import Link from "next/link";
 import { Mountain } from "./icons";
@@ -62,6 +64,7 @@ export function Footer() {
           <p className="max-w-3xl text-[0.65rem] tracking-[0.08em] text-white/55 uppercase">
             Visitor details can change with weather and season. Confirm current conditions with the BLM before travel.
           </p>
+          {isIndexable && process.env.GA_MEASUREMENT_ID && <Analytics id={process.env.GA_MEASUREMENT_ID} />}
           <a href="https://truepath406.com" target="_blank" rel="noreferrer" className="self-start text-xs leading-6 text-white/60 underline underline-offset-4 transition-colors hover:text-[#e0c46d] md:shrink-0">Powered by TruePath Digital</a>
         </div>
       </div>
