@@ -1,4 +1,5 @@
 import "server-only";
+import { publicContent } from "../site";
 import { cache } from "react";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { isWordPressConfigured, wpFetch } from "./client";
@@ -18,7 +19,7 @@ function mapPhoto(node: PhotoNode): GalleryPhoto | null {
   return { id: node.id, src, alt: node.alt || node.caption || "Photograph of Garnet", caption: node.caption || "", credit: node.credit || undefined, width: node.width || undefined, height: node.height || undefined };
 }
 function mapAlbum(node: AlbumNode): GalleryAlbum | null {
-  if (!node.galleryPhotos?.totalCount) return null;
+  if ((publicContent && node.albumDetails?.isSample) || !node.galleryPhotos?.totalCount) return null;
   const photos = node.galleryPhotos.nodes.map(mapPhoto).filter((photo): photo is GalleryPhoto => photo !== null);
   const fields = node.albumDetails;
   const coverNode = fields?.coverImage?.node;
@@ -27,6 +28,7 @@ function mapAlbum(node: AlbumNode): GalleryAlbum | null {
   if (!cover) return null;
   return { slug: node.slug, title: node.title || "Photo album", description: fields?.description || "", cover, photos, photoCount: node.galleryPhotos.totalCount, sample: !!fields?.isSample, order: fields?.displayOrder || 0, pageInfo: node.galleryPhotos.pageInfo };
 }
+const fallbackAlbums = publicContent ? [] : previewAlbums;
 function previewMode() {
   if (!isWordPressConfigured) return true;
   if (process.env.NODE_ENV !== "production") return false;
@@ -34,10 +36,10 @@ function previewMode() {
 }
 function canUsePreview(error: unknown) {
   if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error;
-  console.warn("[content] Photo galleries unavailable; showing labeled local examples:", error instanceof Error ? error.message : String(error));
+  console.warn("[content] Photo galleries unavailable; using gallery fallback:", error instanceof Error ? error.message : String(error));
 }
-export const getGalleryAlbums = cache(async (): Promise<{ albums: GalleryAlbum[]; source: "wordpress" | "preview" }> => {
-  if (previewMode()) return { albums: previewAlbums, source: "preview" };
+export const getGalleryAlbums = cache(async (): Promise<{ albums: GalleryAlbum[]; source: "wordpress" | "preview" | "empty" }> => {
+  if (previewMode()) return { albums: fallbackAlbums, source: publicContent ? "empty" : "preview" };
   try {
     const albums: GalleryAlbum[] = [];
     let after: string | null = null;
@@ -49,16 +51,16 @@ export const getGalleryAlbums = cache(async (): Promise<{ albums: GalleryAlbum[]
       after = next.hasNextPage ? next.endCursor : null;
     } while (after);
     return { albums: albums.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title)), source: "wordpress" };
-  } catch (error) { canUsePreview(error); return { albums: previewAlbums, source: "preview" }; }
+  } catch (error) { canUsePreview(error); return { albums: fallbackAlbums, source: publicContent ? "empty" : "preview" }; }
 });
 export const getGalleryAlbum = cache(async (slug: string, after: string | null = null): Promise<{ album: GalleryAlbum | null; source: "wordpress" | "preview" }> => {
-  if (previewMode()) return { album: after ? null : previewAlbums.find(album => album.slug === slug) || null, source: "preview" };
+  if (previewMode()) return { album: after ? null : fallbackAlbums.find(album => album.slug === slug) || null, source: "preview" };
   try {
     const data = await wpFetch<{ photoAlbum: AlbumNode | null }>(albumQuery, { variables: { slug, after }, tags: ["photo-galleries"], revalidate: 60 });
     return { album: data.photoAlbum ? mapAlbum(data.photoAlbum) : null, source: "wordpress" };
   } catch (error) {
     // Cursor errors must not be turned into a fake successful preview page.
     if (after) throw error;
-    canUsePreview(error); return { album: previewAlbums.find(album => album.slug === slug) || null, source: "preview" };
+    canUsePreview(error); return { album: fallbackAlbums.find(album => album.slug === slug) || null, source: "preview" };
   }
 });

@@ -345,7 +345,7 @@ export default function EventsPage() {
           </ActivityRow>
           <ActivityRow title="Step Back in Time" note="Fall living-history program">
             <p>Garnet board members and volunteers portray characters from the town’s past. First held in fall 2026, the presentation featured inhabitants from 1917, when the United States entered the war in Europe. The time period may vary from year to year.</p>
-            <p>Guided through town, visitors stop at an old home, the local saloon, Davey’s Store, and the Welles Hotel to hear about Garnet’s history. Along the way, they meet residents such as Mr. Davey and Billy Liberty.</p>
+            <p>Guided through town, visitors stop at an old home, the local saloon, Davey’s Store, and the Wells Hotel to hear about Garnet’s history. Along the way, they meet residents such as Mr. Davey and Billy Liberty.</p>
             <p>The tour is followed by a picnic lunch and entertainment from musicians playing traditional music of the early 1900s.</p>
             <p>GPA and BLM hope to make this an annual fall event. Watch this website in mid-summer for advance ticket information and event details.</p>
           </ActivityRow>
@@ -384,7 +384,7 @@ export default function EventsPage() {
           <ActivityRow id="accessibility" title="Accessibility at Garnet">
             <p>Garnet provides designated accessible parking spaces within the ghost town for visitors with a valid disability parking placard or license plate, accessible vault toilets, and wheelchair ramps at some historic buildings and the Visitor Center.</p>
             <p>The trail from the main parking lot is steep and can be slippery. Visitors with limited mobility should use transportation to reach the town entrance for drop-off instead of taking this trail. After drop-off, drivers should return to the upper lot unless using a designated accessible parking space with a valid placard or license plate.</p>
-            <p>Not all of Garnet’s historic buildings and trails are accessible to visitors with limited mobility. Some trails are not suitable for everyone, and the Welles Hotel’s second and third floors are not wheelchair accessible.</p>
+            <p>Not all of Garnet’s historic buildings and trails are accessible to visitors with limited mobility. Some trails are not suitable for everyone, and the Wells Hotel’s second and third floors are not wheelchair accessible.</p>
             <p>For help planning a visit around your access needs, contact BLM at <a href="tel:4063293914" className="underline underline-offset-4">406-329-3914</a>.</p>
             <a href="/visit" className="inline-block border-b border-[#3d5a3e] pb-1.5 text-sm font-semibold text-[#1e2f1f] hover:text-[#3d5a3e]">Plan your visit →</a>
           </ActivityRow>

@@ -20,6 +20,14 @@ export async function generateStaticParams() {
   return data.map((story) => ({ slug: story.slug }));
 }
 
+const storyDescriptions: Record<string, string> = {
+  "sam-ritchey": "How Samuel Ritchey’s discovery of the Nancy Hanks Mine helped turn Garnet into a Montana gold rush town.",
+  "edward-brook-warren": "Follow Edward Warren from his days as a salesman in Butte to his years as a miner in Garnet, Montana.",
+  "maud-markley": "Maud Markley’s story raises questions about the treatment of young women and the role of social standing in Garnet’s mining community.",
+  "fitzgerald-family": "Trace Joseph Fitzgerald’s journey from California orphanages to family life in the Montana mining town of Garnet.",
+  "ole-and-marian-dahl-garnet-montana": "John “Ole” and Marian Dahl arrived in Garnet in 1933. Read how they made a home in the mining town during its later years.",
+};
+
 export async function generateMetadata({ params }: StoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const story = await getStory(slug);
@@ -27,8 +35,14 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
   return {
     alternates: { canonical: `/stories/${encodeURIComponent(story.slug)}` },
     title: story.title,
-    description: story.leadIn,
-    openGraph: story.mainPhoto ? { images: [story.mainPhoto.url] } : undefined,
+    description: storyDescriptions[slug] ?? story.leadIn,
+    openGraph: {
+      type: "article",
+      title: story.title,
+      description: storyDescriptions[slug] ?? story.leadIn,
+      url: `/stories/${encodeURIComponent(story.slug)}`,
+      images: [story.mainPhoto?.url ?? "/images/garnet-hero.png"],
+    },
   };
 }
 

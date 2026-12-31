@@ -98,6 +98,7 @@ export function VisitCards() {
                 <button
                   key={route.title}
                   type="button"
+                  aria-pressed={activeRoute === index}
                   onClick={() => setActiveRoute(index)}
                   className={`shrink-0 border px-3 py-2 text-[0.68rem] font-bold tracking-[0.1em] uppercase transition-colors ${activeRoute === index ? "border-[#e0c46d] bg-[#e0c46d] text-[#0e1c27]" : "border-white/20 text-white/72 hover:border-white/40 hover:text-white"}`}
                 >

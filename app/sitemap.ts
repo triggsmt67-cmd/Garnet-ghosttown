@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/events`, priority: 0.8, changeFrequency: "weekly" },
     { url: `${base}/explore`, priority: 0.8, changeFrequency: "yearly" },
     { url: `${base}/montana-ghost-towns`, priority: 0.6, changeFrequency: "yearly" },
+    { url: `${base}/gallery`, priority: 0.6, changeFrequency: "monthly" },
     { url: `${base}/history`, priority: 0.7, changeFrequency: "yearly" },
     { url: `${base}/preserve`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${base}/association`, priority: 0.5, changeFrequency: "monthly" },

@@ -33,6 +33,8 @@ export function sanitizeStoryHtml(html: string): string {
     allowedSchemes: ["http", "https", "mailto"],
     transformTags: {
       h1: "h2",
+      // Story pages already supply the h1. Some original articles start at h3.
+      h3: /<h[12][\s>]/i.test(withParagraphs) ? "h3" : "h2",
       // Open outside links in a new tab, safely.
       a: (tagName, attribs) => {
         const href = attribs.href ?? "";

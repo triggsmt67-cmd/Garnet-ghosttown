@@ -303,7 +303,7 @@ export default function HistoryPage() {
               buildings so more visitors could go inside.
             </p>
             <p className="text-sm leading-7">
-              Sources: <a href="https://www.garnetghosttown.org/contact.php" className="underline underline-offset-4">Garnet Preservation Association FAQ</a> and <a href="https://www.blm.gov/blog/2025-07-25/recreation-all-accessibility-montana-dakotas-public-lands" className="underline underline-offset-4">BLM’s account of preservation and access</a>.
+              Sources: <Link href="/faq" className="underline underline-offset-4">Garnet Preservation Association FAQ</Link> and <a href="https://www.blm.gov/blog/2025-07-25/recreation-all-accessibility-montana-dakotas-public-lands" className="underline underline-offset-4">BLM’s account of preservation and access</a>.
             </p>
           </div>
         </div>

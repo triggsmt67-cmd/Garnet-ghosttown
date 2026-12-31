@@ -1,4 +1,5 @@
 import "server-only";
+import { publicContent } from "../site";
 import { cache } from "react";
 import sampleUpdates from "./sample-updates.json";
 import { isWordPressConfigured, wpFetch } from "./client";
@@ -13,14 +14,14 @@ function safeUrl(value?: string | null) { try { const url = new URL(value || "")
 export const getVisitorUpdates = cache(async function getVisitorUpdates(): Promise<{ updates: VisitorUpdate[]; unavailable: boolean }> {
   const previewMode = !isWordPressConfigured || (process.env.NODE_ENV === "production" && (() => { try { return new URL(process.env.WORDPRESS_GRAPHQL_URL || "").hostname.endsWith(".local"); } catch { return false; } })());
   try {
-    const nodes: Node[] = previewMode ? sampleUpdates : []; let after: string | null = null;
+    const nodes: Node[] = previewMode && !publicContent ? sampleUpdates : []; let after: string | null = null;
     if (!previewMode) do {
       const data: {visitorUpdates: {nodes: Node[]; pageInfo: {hasNextPage: boolean; endCursor: string}}} = await wpFetch(query, {variables:{after},tags:["visitor-updates"],revalidate:60});
       nodes.push(...data.visitorUpdates.nodes); after = data.visitorUpdates.pageInfo.hasNextPage ? data.visitorUpdates.pageInfo.endCursor : null;
     } while (after);
     const now = Date.now();
     const updates = nodes.flatMap((node): VisitorUpdate[] => {
-      const fields = node.updateDetails; if (!fields?.summary) return [];
+      const fields = node.updateDetails; if (!fields?.summary || (publicContent && fields.isSample)) return [];
       const expiresAt = toDenverISO(fields.expiresAt); if (expiresAt && new Date(expiresAt).getTime() <= now) return [];
       const rawCategory = Array.isArray(fields.category) ? fields.category[0] : fields.category;
       const category = rawCategory && rawCategory in updateCategories ? rawCategory as VisitorUpdate["category"] : "announcement";

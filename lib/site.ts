@@ -8,3 +8,6 @@ export const SITE_URL = "https://garnetghosttown.org";
  * SITE_INDEXABLE=true only on the real production deployment at launch.
  */
 export const isIndexable = process.env.SITE_INDEXABLE === "true";
+
+// Rehearse the public content while the preview is still blocked from search.
+export const publicContent = isIndexable || process.env.GARNET_PUBLIC_MODE === "true";

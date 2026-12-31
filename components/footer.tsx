@@ -22,8 +22,8 @@ export function Footer() {
               <span className="display-type text-2xl">Garnet Ghost Town</span>
             </div>
             <p className="max-w-md">
-              About 35 miles east of Missoula, with the final 10–11 miles on mountain
-              gravel. Check conditions before leaving pavement.
+              East of Missoula in the Garnet Mountains. Check seasonal access before
+              taking Garnet Range Road from Highway 200.
             </p>
             <a href={facebookUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#e0c46d] underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d3b350]">Follow Garnet on Facebook <span aria-hidden="true">↗</span></a>
           </div>

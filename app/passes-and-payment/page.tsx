@@ -79,8 +79,8 @@ export default function PassesAndPaymentPage() {
               <tbody>{membershipOptions.map(([name, price, term]) => <tr key={name} className="border-b border-[#24352b]/15"><th scope="row" className="py-4 pr-4 font-semibold">{name}</th><td className="py-4">{price}<span className="block text-sm text-[#625b50]">{term}</span></td></tr>)}</tbody>
             </table>
             <h3 className="display-type mt-9 text-3xl">Join by mail</h3>
-            <p className="mt-4 leading-8">Use the mail-in application linked on GPA’s membership page and follow the form’s instructions.</p>
-            <a href="https://www.garnetghosttown.org/membership.php" className={`mt-5 inline-block ${linkStyle}`}>GPA membership page and mail-in application ↗</a>
+            <p className="mt-4 leading-8">Print the application, choose a membership level and mail the completed form to the address below.</p>
+            <a href="/downloads/membership-application.pdf" className={`mt-5 inline-block ${linkStyle}`}>Download the membership application (PDF)</a>
             <address className="mt-5 not-italic leading-7">Garnet Preservation Association, Inc.<br />PO Box 18295<br />Missoula, MT 59808</address>
           </div>
         </div>

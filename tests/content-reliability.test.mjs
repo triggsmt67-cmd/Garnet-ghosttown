@@ -42,7 +42,7 @@ test('album-change errors survive GraphQL transport as a typed code', async () =
 let updates = [];
 let unavailable = false;
 const content = load('lib/content/index.ts', {
-  './story-snapshot.json': {},
+  '../site': { publicContent: false }, './story-snapshot.json': {},
   './updates': { getVisitorUpdates: async () => ({ updates, unavailable }) },
   'next/constants': { PHASE_PRODUCTION_BUILD: 'phase-production-build' },
   './client': { isWordPressConfigured: true }, './mock': {}, './queries': {}, './wordpress': {}, './types': {},
@@ -117,4 +117,36 @@ test('approved Ritchey corrections display from CMS and snapshot shapes without 
     assert.equal(mapper.mapStory({ ...node, slug: 'another-story' }).bodyHtml, node.content);
   }
   assert.equal(JSON.stringify(saved), original);
+});
+
+test('launch mode cannot publish demonstration updates, gallery albums or album API data', async () => {
+  const deps = {
+    '../site': { publicContent: true }, react: { cache: fn => fn },
+    './client': { isWordPressConfigured: false },
+    './sample-updates.json': [{ databaseId: 1, updateDetails: { summary: 'Demo', isSample: true } }],
+    './time': {}, 'next/constants': {},
+    '../gallery-preview': { galleryAlbums: [{ slug: 'demo' }] },
+  };
+  const gallery = load('lib/content/galleries.ts', deps);
+  assert.equal((await gallery.getGalleryAlbums()).albums.length, 0);
+  assert.equal((await gallery.getGalleryAlbum('demo')).album, null);
+  const feed = load('lib/content/updates.ts', deps);
+  assert.equal((await feed.getVisitorUpdates()).updates.length, 0);
+  deps['./client'] = { isWordPressConfigured: true, wpFetch: async () => ({
+    visitorUpdates: { nodes: [...deps['./sample-updates.json'], { databaseId: 2, updateDetails: { summary: 'Real' } }], pageInfo: {} },
+    photoAlbum: { slug: 'demo', albumDetails: { isSample: true }, galleryPhotos: { totalCount: 1, nodes: [{ id: '1', src: 'https://example.org/test.jpg' }] } },
+  }) };
+  const hosted = load('lib/content/updates.ts', { ...deps, './time': { toDenverISO: () => null } });
+  const result = await hosted.getVisitorUpdates();
+  assert.equal(result.updates.length, 1);
+  assert.equal(result.updates[0].summary, 'Real');
+  assert.equal((await load('lib/content/galleries.ts', deps).getGalleryAlbum('demo')).album, null);
+});
+
+test('public content can be rehearsed with indexing disabled', () => {
+  const site = env => load('lib/site.ts', {}, { process: { env } });
+  assert.equal(site({}).publicContent, false);
+  assert.equal(site({ GARNET_PUBLIC_MODE: 'true' }).isIndexable, false);
+  assert.equal(site({ GARNET_PUBLIC_MODE: 'true' }).publicContent, true);
+  assert.equal(site({ SITE_INDEXABLE: 'true' }).publicContent, true);
 });

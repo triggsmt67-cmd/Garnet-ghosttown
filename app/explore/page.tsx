@@ -190,7 +190,7 @@ export default function ExplorePage() {
               {activities.map((item, index) => (
                 <Reveal key={item.title} className="py-7" delay={index * 60}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="display-type text-2xl font-normal text-[#0e1c27]">
+                    <h3 id={item.title === "Garnet Day" ? "events" : undefined} className="display-type scroll-mt-36 text-2xl font-normal text-[#0e1c27]">
                       {item.title}
                     </h3>
                     <span className="rounded-full bg-[#3d5a3e]/10 px-2.5 py-0.5 text-[0.62rem] font-bold tracking-[0.12em] uppercase text-[#3d5a3e]">

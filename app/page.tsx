@@ -62,7 +62,7 @@ async function HomeUpdates() {
         />
       ))}
 
-      <aside aria-label="Current visitor updates" className="border-b border-[#24352b]/15 bg-[#e9e1d1] px-5 py-6 md:px-10"><div className="mx-auto flex max-w-[82rem] flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><p className="text-xs font-semibold tracking-wider text-[#98613d] uppercase">{featuredUpdate?.sample ? "Current updates · Sample content" : "Current updates"}</p><p className="mt-2 max-w-3xl leading-7 text-[#24352b]">{featuredUpdate ? featuredUpdate.summary : "Check road and snow reports, visitor alerts, and announcements before your trip."}</p>{featuredUpdate?.verifiedAt && <p className="mt-2 text-xs text-[#625b50]">Last checked {formatEventDate(featuredUpdate.verifiedAt)}</p>}</div><Link href={featuredUpdate ? `/updates#update-${featuredUpdate.id}` : "/updates"} className="shrink-0 self-start border-b border-[#3d5a3e] pb-2 font-semibold text-[#24352b] md:self-center">{navLabels.updates} <span aria-hidden="true">→</span></Link></div></aside>
+      <aside aria-label="Current visitor updates" className="border-b border-[#24352b]/15 bg-[#e9e1d1] px-5 py-6 md:px-10"><div className="mx-auto flex max-w-[82rem] flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><p className="text-xs font-semibold tracking-wider text-[#784528] uppercase">{featuredUpdate?.sample ? "Current updates · Sample content" : "Current updates"}</p><p className="mt-2 max-w-3xl leading-7 text-[#24352b]">{featuredUpdate ? featuredUpdate.summary : "Check seasonal access and find the winter trail map before your trip."}</p>{featuredUpdate?.verifiedAt && <p className="mt-2 text-xs text-[#625b50]">Last checked {formatEventDate(featuredUpdate.verifiedAt)}</p>}</div><Link href={featuredUpdate ? `/updates#update-${featuredUpdate.id}` : "/updates"} className="shrink-0 self-start border-b border-[#3d5a3e] pb-2 font-semibold text-[#24352b] md:self-center">{navLabels.updates} <span aria-hidden="true">→</span></Link></div></aside>
 
       {dates.length > 0 && (
         <section id="events" aria-label="Upcoming events at Garnet" className="scroll-mt-28 bg-[#1e2f1f] px-5 py-3 text-[#f8f6f1] md:px-10">
@@ -288,7 +288,9 @@ export default function Home() {
                 <div className="grid gap-3 py-7 md:grid-cols-[9rem_1fr] md:gap-8">
                   <dt className="display-type text-2xl text-[#1e2f1f]">Recommended route</dt>
                   <dd className="leading-7 text-black/72">
-                    <Link href="/visit#driving-route" className="font-semibold text-[#24352b] underline underline-offset-4">Take Highway 200 to Mile Marker 22</Link>. From there, follow Garnet Range Road for 11 miles.
+                    From January through April, Garnet Range Road is closed to wheeled motor vehicles. <Link href="/visit#winter-trail-map" className="font-semibold text-[#24352b] underline underline-offset-4">Download the winter trail map</Link>.
+                    <br /><br />
+                    When the road is open, <Link href="/visit#driving-route" className="font-semibold text-[#24352b] underline underline-offset-4">take Highway 200 to Mile Marker 22</Link> and follow Garnet Range Road for 11 miles.
                     The first 3.7 miles are paved; the remaining 7.3 miles are gravel. RVs and
                     trailers should avoid the narrow, steep cliff drop-offs of Cave Gulch from I-90.
                   </dd>

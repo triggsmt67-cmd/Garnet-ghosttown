@@ -1,4 +1,5 @@
 import "server-only";
+import { publicContent } from "../site";
 import storySnapshot from "./story-snapshot.json";
 import { getVisitorUpdates } from "./updates";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
@@ -83,6 +84,9 @@ export async function getEvents(): Promise<Sourced<GarnetEvent[]>> {
     getMockEvents,
     () => [],
   );
+  if (publicContent) {
+    result.data = result.data.filter(event => !event.isSample && !/step back in time mock event/i.test(event.title));
+  }
   result.data = [...result.data].sort(
     (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime(),
   );

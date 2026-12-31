@@ -72,12 +72,19 @@ export function WeatherCard({ compact = false }: { compact?: boolean }) {
     const endpoint =
       "https://api.open-meteo.com/v1/forecast?latitude=46.82559&longitude=-113.33945&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FDenver";
 
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setFailed(true);
+    }, 8000);
     fetch(endpoint, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Weather unavailable");
         return response.json();
       })
       .then((data) => {
+        if (![data.current.temperature_2m, data.current.apparent_temperature, data.current.wind_speed_10m, data.current.weather_code].every(Number.isFinite)) {
+          throw new Error("Incomplete weather data");
+        }
         setWeather({
           temperature: Math.round(data.current.temperature_2m),
           apparent: Math.round(data.current.apparent_temperature),
@@ -88,9 +95,13 @@ export function WeatherCard({ compact = false }: { compact?: boolean }) {
       })
       .catch((error) => {
         if (error.name !== "AbortError") setFailed(true);
-      });
+      })
+      .finally(() => window.clearTimeout(timeout));
 
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
 
   if (compact) {

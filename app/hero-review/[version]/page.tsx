@@ -1,3 +1,4 @@
+import { publicContent } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HomeHeroGradient } from "@/components/home-hero-gradient";
@@ -9,6 +10,7 @@ import { getRoadReport } from "@/lib/content";
 export const metadata = { title: "Hero design review", robots: { index: false, follow: false } };
 const versions = { "1": HomeHeroGradient, "2": HomeHeroCream, "3": HomeHeroJournal, "4": HomeHeroFourth };
 export default async function HeroReview({ params }: { params: Promise<{ version: string }> }) {
+  if (publicContent) notFound();
   const { version } = await params;
   if (!Object.prototype.hasOwnProperty.call(versions, version)) notFound();
   const Hero = versions[version as keyof typeof versions];

@@ -24,7 +24,7 @@ export default function LicensePlatePage() {
     <section className="px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-[82rem]">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <div><p className="text-sm font-semibold text-[#98613d]">Where your donation goes</p><h2 className="display-type mt-3 text-4xl">Help at Garnet.<br />Help across Montana.</h2></div>
+        <div><p className="text-sm font-semibold text-[#875335]">Where your donation goes</p><h2 className="display-type mt-3 text-4xl">Help at Garnet.<br />Help across Montana.</h2></div>
         <div className="grid gap-8 sm:grid-cols-2">
           <div className="border-t-4 border-[#3d5a3e] pt-5"><p className="display-type text-6xl">75%</p><h3 className="mt-3 text-xl font-semibold">Stays at Garnet</h3><p className="mt-3 leading-7 text-[#625b50]">Used for restoration and enhancement in Garnet Ghost Town.</p></div>
           <div className="border-t-4 border-[#a36b43] pt-5"><p className="display-type text-6xl">25%</p><h3 className="mt-3 text-xl font-semibold">Helps across Montana</h3><p className="mt-3 leading-7 text-[#625b50]">Supports other historical preservation projects in Montana through the GPA grant program.</p></div>
@@ -38,7 +38,7 @@ export default function LicensePlatePage() {
       </nav>
       <div className="mt-16 border-t border-[#24352b]/20 pt-12 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div><h2 className="display-type text-4xl">How to get yours</h2><p className="mt-4 max-w-sm leading-7 text-[#625b50]">Your county treasurer handles the request. Contact the office before you go to confirm current costs and availability.</p><a href="https://mvdmt.gov/county-treasurer-locations/" target="_blank" rel="noreferrer" className="mt-6 inline-block bg-[#3d5a3e] px-5 py-4 font-semibold text-white hover:bg-[#24352b]">Find your county treasurer ↗</a></div>
-        <ol className="grid gap-7">{steps.map(([title, copy], index) => <li key={title} className="flex gap-5"><span className="display-type text-3xl text-[#98613d]" aria-hidden="true">0{index + 1}</span><div><h3 className="text-lg font-semibold">{title}</h3><p className="mt-2 leading-7 text-[#625b50]">{copy}</p></div></li>)}</ol>
+        <ol className="grid gap-7">{steps.map(([title, copy], index) => <li key={title} className="flex gap-5"><span className="display-type text-3xl text-[#875335]" aria-hidden="true">0{index + 1}</span><div><h3 className="text-lg font-semibold">{title}</h3><p className="mt-2 leading-7 text-[#625b50]">{copy}</p></div></li>)}</ol>
       </div>
       <p className="mt-12 text-sm leading-6 text-[#625b50]">Plate information: <a href="https://mvdmt.gov/portfolio-item/garnet-preservation-association-inc/" className="underline underline-offset-4">Montana Motor Vehicle Division</a></p>
       </div>
@@ -46,7 +46,7 @@ export default function LicensePlatePage() {
 
     <section id="garnet-projects" className="scroll-mt-28 px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-[82rem]">
-        <Reveal><p className="text-sm font-semibold text-[#98613d]">The 75% that stays at Garnet</p><h2 className="display-type mt-4 leading-[0.95] section-heading">License plate funding<span className="block text-[#3d5a3e]">at work in Garnet.</span></h2></Reveal>
+        <Reveal><p className="text-sm font-semibold text-[#875335]">The 75% that stays at Garnet</p><h2 className="display-type mt-4 leading-[0.95] section-heading">License plate funding<span className="block text-[#3d5a3e]">at work in Garnet.</span></h2></Reveal>
         <Reveal className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <figure>
             <Image src="/images/Getinvolved-licenseplate-75%25-interpretivesign.webp" alt="Adams House interpretive sign at Garnet, with a historic family photograph and the story of the home" width={1048} height={786} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
@@ -82,12 +82,12 @@ export default function LicensePlatePage() {
 
     <section id="funded-projects" className="scroll-mt-28 px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-[82rem]">
-        <Reveal><p className="mb-5 text-sm font-semibold text-[#98613d]">License plate grants awarded</p><h2 className="display-type leading-[0.95] section-heading">Projects we’ve<span className="block text-[#3d5a3e]">helped preserve.</span></h2></Reveal>
+        <Reveal><p className="mb-5 text-sm font-semibold text-[#875335]">License plate grants awarded</p><h2 className="display-type leading-[0.95] section-heading">Projects we’ve<span className="block text-[#3d5a3e]">helped preserve.</span></h2></Reveal>
         <div className="mt-12 divide-y divide-black/15 border-t border-black/15">
           {[projects[3], projects[0], projects[1], projects[2], projects[4]].map(project => <article key={project.title} className="py-10 md:py-14">
             <Reveal className={`grid items-start gap-8 lg:gap-16 ${project.image ? "lg:grid-cols-2" : "lg:grid-cols-[.65fr_1.35fr]"}`}>
-              {project.image ? <figure><Image src={`/images/${project.image}`} alt={project.alt ?? ""} width={project.width ?? 1200} height={project.height ?? 900} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto max-h-[32rem] w-full object-contain object-left" /></figure> : <p className="display-type text-6xl text-[#98613d]">{project.year}</p>}
-              <div><p className="text-sm font-semibold text-[#98613d]">{project.year} · {project.work}</p><h3 className="display-type mt-3 text-3xl md:text-4xl">{project.title}</h3><p className="mt-5 text-base leading-8 text-black/72">{project.summary}</p>
+              {project.image ? <figure><Image src={`/images/${project.image}`} alt={project.alt ?? ""} width={project.width ?? 1200} height={project.height ?? 900} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto max-h-[32rem] w-full object-contain object-left" /></figure> : <p className="display-type text-6xl text-[#875335]">{project.year}</p>}
+              <div><p className="text-sm font-semibold text-[#875335]">{project.year} · {project.work}</p><h3 className="display-type mt-3 text-3xl md:text-4xl">{project.title}</h3><p className="mt-5 text-base leading-8 text-black/72">{project.summary}</p>
                 {project.thankYou && (
                   <figure className="mt-6 border-l-2 border-[#98613d] pl-4 sm:pl-6">
                     <blockquote className="leading-7 text-[#24352b]">

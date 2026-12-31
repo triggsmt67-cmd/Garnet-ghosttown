@@ -117,7 +117,7 @@ export default function PreservePage() {
             100% of membership money and donations to GPA, a 501(c)(3) nonprofit organization, stays at Garnet and is used for its management, interpretation, and stabilization.
           </p>
           <p className="mt-3 text-sm leading-7 text-black/62">
-            <Link href="/passes-and-payment#membership" className="font-semibold underline underline-offset-4">View membership and mail-in application information →</Link>
+            <a href="/downloads/membership-application.pdf" className="font-semibold underline underline-offset-4">Download the membership application (PDF)</a>
           </p>
         </Reveal>
       </section>

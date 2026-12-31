@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
       { source: "/photo-gallery.php", destination: "/gallery" },
       { source: "/license-plate-grant.php", destination: "/license-plate" },
       { source: "/license-plate-grant", destination: "/license-plate" },
-      { source: "/assets/files/membership-application.pdf", destination: "/preserve#membership" },
+      { source: "/assets/files/membership-application.pdf", destination: "/downloads/membership-application.pdf" },
       { source: "/assets/files/Updated_GPA-Transportation-Grant-Form.docx", destination: "/downloads/Updated_GPA-Transportation-Grant-Form.docx" },
       { source: "/assets/files/License-plate-grant-application-2024.pdf", destination: "/downloads/License-plate-grant-application-2024.pdf" },
       { source: "/assets/files/grant-application-cover-ltr-2024.pdf", destination: "/downloads/grant-application-cover-ltr-2024.pdf" },
